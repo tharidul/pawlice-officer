@@ -1,15 +1,5 @@
 const cases = [
   {
-    "id": "CHK-14",
-    "topic": "accessibility",
-    "title": "Text is hard to read",
-    "bad": "The address label is light gray on white.",
-    "good": "Darker text makes the label easier to read.",
-    "guide": "Measure the rendered 16px label. Contrast rises from 2.32 to 7.46. Check 4.5 for normal text and 3 for large text, in each theme. Exclude incidental decoration.",
-    "source": "https://www.w3.org/TR/WCAG22/",
-    "summary": "Check that the text stands out from the background in both light and dark mode."
-  },
-  {
     "id": "CHK-05",
     "topic": "privacy",
     "title": "Ads start before people agree",
@@ -218,36 +208,6 @@ const cases = [
     "guide": "Match each asset to creator, usage rights, attribution and restrictions. Seek provenance records for generated art. Missing metadata alone does not prove infringement.",
     "source": "https://www.copyright.gov/help/faq/faq-fairuse.html",
     "summary": "Find the creator, the terms of use and any credit you need to give. Missing details alone do not prove misuse."
-  },
-  {
-    "id": "CHK-13",
-    "topic": "accessibility",
-    "title": "A button has no name",
-    "bad": "A screen reader says “button”.",
-    "good": "A screen reader says “Open cart, button”.",
-    "guide": "Inspect the accessibility tree and meaningful image alternatives. Decorative artwork can use empty alt. Avoid repeating adjacent text.",
-    "source": "https://www.w3.org/TR/WCAG22/",
-    "summary": "Listen to each button with a screen reader. Can you tell what it does without seeing the icon?"
-  },
-  {
-    "id": "CHK-15",
-    "topic": "accessibility",
-    "title": "The keyboard loses its place",
-    "bad": "Pressing Tab moves behind an open pop-up.",
-    "good": "Tab stays in the pop-up. Closing it takes you back to the button that opened it.",
-    "guide": "Walk the page by keyboard, including Escape, focus return, visible focus, target size and drag alternatives. Test zoom, forms and assistive technology manually before sign-off.",
-    "source": "https://www.w3.org/TR/WCAG22/",
-    "summary": "Put the mouse aside. Can you see where you are, reach each control and close the pop-up with Escape?"
-  },
-  {
-    "id": "GAP-02",
-    "topic": "accessibility",
-    "title": "Visitors cannot find accessibility help",
-    "bad": "The help page only offers a tool to change the text size.",
-    "good": "The page explains how to use the service and report a problem.",
-    "guide": "Determine whether the service is covered by applicable accessibility law and exemptions. Review accessibility information and feedback paths. A widget cannot establish conformance.",
-    "source": "https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng",
-    "summary": "Look for instructions people can use with a keyboard or screen reader. Ask which accessibility rules apply to your service."
   },
   {
     "id": "GAP-03",

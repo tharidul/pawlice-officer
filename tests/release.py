@@ -7,9 +7,9 @@ import shutil
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-bundle = root / "pawlice-officer-1.0.0.zip"
+bundle = root / "pawlice-officer-2.0.0.zip"
 assert hashlib.sha256(bundle.read_bytes()).hexdigest() == bundle.with_suffix(".zip.sha256").read_text().split()[0]
-names = {"pawlice-" + t for t in "officer accessibility privacy legal security fix help seo performance".split()}
+names = {"pawlice-" + t for t in "officer privacy legal security fix help seo performance".split()}
 expected = {"COMMANDS.md", "INSTALL.md", "SECURITY.md", "skills/pawlice-officer/references/checks.md"}
 expected.update(f"skills/{n}/{file}" for n in names for file in ("SKILL.md", "agents/openai.yaml"))
 with tempfile.TemporaryDirectory() as temp, zipfile.ZipFile(bundle) as archive:
@@ -29,5 +29,5 @@ with tempfile.TemporaryDirectory() as temp, zipfile.ZipFile(bundle) as archive:
                 assert (folder / link).resolve().is_relative_to(dest)
                 assert (folder / link).is_file()
         ref = (dest / "pawlice-officer/references/checks.md").read_text()
-        assert len(re.findall(r"^### (?:CHK|GAP)-\d\d ", ref, re.M)) == 32
-print("Verified archive integrity, all 9 skills, 32 references and both clean folder layouts.")
+        assert len(re.findall(r"^### (?:CHK|GAP)-\d\d ", ref, re.M)) == 28
+print("Verified archive integrity, all 8 skills, 28 references and both clean folder layouts.")

@@ -24,6 +24,8 @@ await p.setViewportSize({width:360,height:800})
 await p.fill('#query','checkout')
 assert.equal(await p.locator('[href="#case-CHK-10"]').count(),1)
 const ids=await p.evaluate(()=>cases.map(x=>x.id))
+assert.equal(new Set(ids).size,28)
+assert.deepEqual(await p.evaluate(()=>Object.keys(topics).sort()),['legal','performance','privacy','security','seo'])
 for(const id of ids){
  await p.fill('#query',id)
  await p.click('.card')
@@ -39,9 +41,17 @@ for(const id of ids){
  assert.equal(await p.textContent('.demo strong'),await p.evaluate(i=>cases.find(c=>c.id===i).good,id))
  await p.keyboard.press('Escape');await p.waitForFunction(()=>!location.hash.includes('case-'))
 }
+for(const id of ['CHK-13','CHK-14','CHK-15','GAP-02']){
+ await p.goto(pathToFileURL(path.resolve('index.html')).href+'#case-'+id)
+ const link=p.locator('dialog a[href*="accessibility.html"]')
+ await link.waitFor()
+ assert.equal(await link.getAttribute('href'),'https://tharidul.github.io/kitty-ui-designs/accessibility.html#case-'+id)
+ await p.keyboard.press('Escape')
+ await p.waitForFunction(()=>location.hash==='#library')
+}
 await p.click('[data-open=privacy]')
 assert.equal(await p.textContent('#heading'),'Privacy')
 assert.deepEqual(errors,[])
-console.log('Passed 32 case links, comparisons, search, paging, mobile overflow, and privacy dialog')
+console.log('Passed 28 case links, comparisons, search, paging, mobile overflow, and privacy dialog')
 }finally{await browser.close()}
 })()

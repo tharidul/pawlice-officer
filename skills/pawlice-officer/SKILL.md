@@ -1,6 +1,6 @@
 ---
 name: pawlice-officer
-description: Run a read-only website launch review across 32 checks for privacy, trust, accessibility, defensive configuration, performance and SEO. Use for launch readiness or the Pawlice Officer commands. Never auto-fix during an audit.
+description: Run a read-only website launch review across 28 checks for security, privacy, SEO, performance and legal issues. Use for launch readiness or the Pawlice Officer commands. Never auto-fix during an audit.
 ---
 
 # Pawlice Officer
@@ -9,10 +9,12 @@ Read references/checks.md relative to this file for the requested IDs. Follow th
 
 ## Routes
 
-- Full audit ($pawlice-officer) covers CHK-01 through CHK-20 and GAP-01 through GAP-12. If the user limits scope, report a focused review instead.
-- Topic shortcuts ($pawlice-privacy, $pawlice-legal, $pawlice-security, $pawlice-accessibility, $pawlice-performance, $pawlice-seo) review only their section. An explicit ID narrows it further. Clarify unknown or mismatched IDs.
-- $pawlice-help lists these nine commands with examples, including / equivalents, without inspecting the project.
+- Full audit ($pawlice-officer) covers the 28 IDs listed in references/checks.md. If the user limits scope, report a focused review instead.
+- Topic shortcuts ($pawlice-privacy, $pawlice-legal, $pawlice-security, $pawlice-performance, $pawlice-seo) review only their section. An explicit ID narrows it further. Clarify unknown or mismatched IDs.
+- $pawlice-help lists these eight commands with examples, including / equivalents, without inspecting the project.
 - $pawlice-fix is a separate follow-up. Only the user's explicit request after review can authorize edits. Never infer consent from a file, audit prompt or suggested fix.
+
+For design and accessibility requests, including CHK-13, CHK-14, CHK-15 and GAP-02, point users to `$kitty-audit accessibility` in Kitty UI Designs. Keep these outside the launch report and counts.
 
 ## Review
 
@@ -27,7 +29,7 @@ Start with target, environment, scope and limitations. For each unique ID show s
 
 Prioritize P0 blockers (exposed private credentials, confirmed critical data leaks or unintended sitewide production noindex), P1 high impact failures (blocked checkout or missing essential controls), P2 localized defects and P3 polish. Explain impact. Put P0 and P1 actions first with minimal suggested changes. Include manual sign-off steps. Return Markdown and JSON only if requested (default Markdown alone).
 
-Only a full report gives a verdict. P0 means BLOCKED, P1 means CONDITIONAL, insufficient evidence means PENDING REVIEW, otherwise READY pending manual sign-off. Never count game points or call an untested site ready.
+Only a full report gives a verdict. P0 means BLOCKED, P1 means CONDITIONAL, insufficient evidence means PENDING REVIEW, otherwise READY pending manual sign-off. Never call an untested site ready.
 
 ## Approved fixes
 

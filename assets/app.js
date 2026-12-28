@@ -1,7 +1,6 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'), library=$('#library')
-const topics={accessibility:['Accessibility','#e4dcff'],privacy:['Privacy','#ffdfec'],legal:['Laws and trust','#fff0ba'],security:['Security','#d3e7ff'],performance:['Site speed','#d6f3d3'],seo:['Search engines','#ffdcca']}
+const topics={privacy:['Privacy','#ffdfec'],legal:['Legal','#fff0ba'],security:['Security','#d3e7ff'],performance:['Site speed','#d6f3d3'],seo:['Search engines (SEO)','#ffdcca']}
 const art={
-accessibility:'<rect x="26" y="22" width="108" height="83" rx="10" fill="white"/><path d="M26 43H134M37 33h1m9 0h1"/><text x="80" y="90" text-anchor="middle" stroke="none" fill="#171821" font-size="47" font-weight="900">Aa</text>',
 privacy:'<path fill="#f9b968" d="M93 19A48 48 0 1 0 129 69Q109 70 107 51Q84 50 93 19Z"/><path stroke-width="11" d="M61 41h1M79 66h1M51 81h1M97 91h1M113 27h1M132 45h1"/>',
 legal:'<path d="M42 13H118V113L105 105L92 113L80 105L68 113L55 105L42 113Z" fill="white"/><path d="M57 35H99M57 49H86M57 64H103M57 83H65M75 83H102"/><circle cx="115" cy="89" r="22" fill="#ffce55"/><text x="115" y="98" text-anchor="middle" stroke="none" fill="#171821" font-size="27" font-weight="900">$</text>',
 security:'<rect x="56" y="16" height="72" width="48" rx="24" fill="white"/><rect x="40" y="49" height="60" width="80" rx="11" fill="#ffdc75"/><circle cx="80" cy="74" r="7" fill="#171821"/><path d="M80 76V90"/>',
@@ -32,18 +31,18 @@ function openCase(c){
  for(const btn of dialog.querySelectorAll('[data-mode]'))btn.onclick=()=>{
  const mode=btn.dataset.mode
  dialog.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b===btn))
- $('.demo').innerHTML=`<strong>${c[mode]}</strong>${c.id==='CHK-14'?`<p style="background:white;color:${mode==='bad'?'#aaa':'#555'};font:16px Arial;padding:12px" aria-hidden="true">Delivery address</p><p>${mode==='bad'?'2.32:1 · Fails':'7.46:1 · Passes'} for this label</p>`:''}`
+ $('.demo').innerHTML=`<strong>${c[mode]}</strong>`
  }
  $('[data-mode=bad]').click()
 }
 const install='npx skills@1.12.2 add tharidul/pawlice-officer --skill "*" --copy'
 function info(key){
  if(key==='install')show('Get the tools',`
- <p>Pawlice Officer gives your AI coding tool nine commands to check your website. You can read all 32 checks here without installing anything.</p>
- <div class="actions compact"><a class="btn yellow" download href="pawlice-officer-1.0.0.zip">Download ZIP ↓</a><a download href="pawlice-officer-1.0.0.zip.sha256">Download checksum</a></div>
+ <p>Pawlice Officer gives your AI coding tool eight commands to check your website. You can read all 28 checks here without installing anything.</p>
+ <div class="actions compact"><a class="btn yellow" download href="pawlice-officer-2.0.0.zip">Download ZIP ↓</a><a download href="pawlice-officer-2.0.0.zip.sha256">Download checksum</a></div>
  <ol>
  <li>Check the download using the <a href="INSTALL.md">setup guide</a>. Unzip the file.</li>
- <li>Copy all nine folders inside <b>skills</b> into your project. For Codex, use <b>.agents/skills/</b>. For Claude Code, use <b>.claude/skills/</b>.</li>
+ <li>Copy all eight folders inside <b>skills</b> into your project. For Codex, use <b>.agents/skills/</b>. For Claude Code, use <b>.claude/skills/</b>.</li>
  <li>Start a new chat. Type <b>$pawlice-help</b> in Codex or <b>/pawlice-help</b> in Claude Code to see the commands.</li>
  </ol>
  <details><summary>Install from GitHub</summary><p>If you have Node.js and npm, run this in your project folder to get the latest version.</p><div class="stack">${snippet(install)}</div></details>`)
@@ -53,6 +52,10 @@ let opener,pushedCase=false,skipScrollOnce=false
 function route(){
  let hash=location.hash,c=cases.find(x=>hash==='#case-'+x.id)
  if(c){openCase(c);return}
+ if(/^#case-(CHK-1[345]|GAP-02)$/.test(hash)){
+   show('This check moved to Kitty', `<p>Kitty now covers design and accessibility. Your check has the same number.</p><a class="btn yellow" href="https://tharidul.github.io/kitty-ui-designs/accessibility.html${hash}">Open check in Kitty ↗</a>`)
+   return
+ }
  if(dialog.open)dialog.close()
  if(skipScrollOnce){skipScrollOnce=false;return}
  if(hash==='#library')library.scrollIntoView()

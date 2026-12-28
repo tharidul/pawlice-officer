@@ -1,33 +1,22 @@
 # Pre-launch Site Audit
 
-Target: `pawlice-officer` static website (`index.html`, `assets/*`, offline pack `pawlice-officer-1.0.0.zip`)  
-Environment: Local repository review (pre-publication; GitHub Pages deployment pending)  
-Scope: Full 32-check review (`CHK-01`–`CHK-20`, `GAP-01`–`GAP-12`) against `skills/pawlice-officer/references/checks.md`  
-Limitations: Engineering triage, not legal certification. Live GitHub Pages headers, field Core Web Vitals, `404.html` delivery, and screen-reader/zoom walkthroughs require post-deploy and human verification. Local browser tests passed for all 32 case links, comparisons, search, paging, mobile overflow and the privacy dialog.
+Target: `pawlice-officer` static website (`index.html`, `assets/*`, offline pack `pawlice-officer-2.0.0.zip`)
+Environment: Local repository review (pre-publication; GitHub Pages deployment pending)
+Scope: 28 launch checks against `skills/pawlice-officer/references/checks.md`
+Limitations: Engineering triage, not legal certification. Live GitHub Pages headers, field Core Web Vitals, `404.html` delivery, and screen-reader/zoom walkthroughs require post-deploy and human verification. Local browser tests passed for all 28 case links, comparisons, search, paging, mobile overflow and the privacy dialog.
 
 ## Summary
 
 | Status | Count | Notes |
 | --- | ---: | --- |
-| PASS | 16 | Verified from local source and static checks |
-| WARN | 5 | Includes items being remediated in Phase 2 pending final verification |
+| PASS | 14 | Verified from local source and static checks |
+| WARN | 3 | Includes items being remediated in Phase 2 pending final verification |
 | MANUAL-REVIEW | 11 | Hosting, legal applicability, field performance, or live-environment checks |
 | FAIL | 0 | Remaining Phase 2 blockers moved to WARN pending final verifier check (see note) |
 
 > **Verdict: PENDING REVIEW** — Local remediation is underway (`assets/share.png`, Back button `pushState`, `sitemap.xml`/`robots.txt`/`404.html`, Install modal SHA-256 link). Re-run verification after edits and complete manual post-deploy checks below before marking ready.
 
-*(Note: During initial audit, `CHK-15` Back navigation and `CHK-19`/missing `assets/share.png` were flagged as `FAIL`. They are recorded as `WARN (pending verification)` below to reflect active Phase 2 fixes in the same release pass; confirm green status during final verification.)*
-
-## Check-by-check status (32 unique IDs)
-
-### Accessibility (`pawlice-accessibility`)
-
-| ID | Check | Status | Notes |
-| --- | --- | --- | --- |
-| CHK-13 | Nameless controls | PASS | Interactive controls carry text or accessible labels; decorative SVGs are hidden or use empty `alt`; hero mascot has `alt`. |
-| CHK-14 | Faint checkout text | PASS | Site text contrast measures `5.66:1`–`17.7:1` (passes WCAG AA 4.5:1 normal text). Fixture `tests/checkout.html` intentionally retains `#aaa` (`2.32:1`) for the CHK-14 test case. |
-| CHK-15 | Keyboard dead end | WARN | Focus styles and Escape-to-close work, but initial audit found `replaceState` in `assets/app.js` breaks browser Back from an open case modal and lacks a live copy confirmation. Phase 2 updates are pending final verification; manual keyboard zoom and screen-reader walkthrough remain required. |
-| GAP-02 | Accessibility information | WARN | No standalone accessibility statement or feedback contact path. Confirm applicability for a free educational static site. |
+## Check-by-check status
 
 ### Privacy (`pawlice-privacy`)
 
@@ -66,7 +55,7 @@ Limitations: Engineering triage, not legal certification. Live GitHub Pages head
 | GAP-04 | Private page caching | MANUAL-REVIEW | Verify live HSTS, `X-Content-Type-Options`, `Referrer-Policy`, and cache headers after GitHub Pages deployment. |
 | GAP-05 | Session cookies | MANUAL-REVIEW | No application session cookies exist locally; confirm hosting layer sets no unexpected cookies post-deploy. |
 | GAP-06 | Sensitive build data | MANUAL-REVIEW | Static scan found no credentials or personal paths in tracked files or ZIP; verify final committed diff before push. |
-| GAP-07 | Release artifacts | WARN | Offline ZIP has deterministic build (`scripts/package_release.py`) and verified SHA-256 (`tests/release.py`), with no internal plan or research files bundled. Link `pawlice-officer-1.0.0.zip.sha256` from the Install modal (queued in Phase 2). `.well-known/security.txt` is optional. |
+| GAP-07 | Release artifacts | WARN | Offline ZIP has deterministic build (`scripts/package_release.py`) and verified SHA-256 (`tests/release.py`), with no internal plan or research files bundled. Link `pawlice-officer-2.0.0.zip.sha256` from the Install modal (queued in Phase 2). `.well-known/security.txt` is optional. |
 | GAP-08 | Verbose errors | MANUAL-REVIEW | No backend server; verify custom `404.html` behavior on GitHub Pages once published. |
 | GAP-12 | Sender identity | MANUAL-REVIEW | No outbound email is sent by this site; confirm SPF/DKIM/DMARC are N/A for the domain/project. |
 
@@ -85,8 +74,8 @@ Limitations: Engineering triage, not legal certification. Live GitHub Pages head
 ## Manual sign-off checklist (after publication)
 
 1. Confirm `https://tharidul.github.io/pawlice-officer/` loads cleanly over HTTPS with no 404s for `assets/share.png`, fonts, scripts, or SVGs.
-2. Verify direct case links (`#case-CHK-14`), browser Back from case modal, and download/checksum links under the `/pawlice-officer/` subpath.
-3. Run keyboard-only, 200% zoom, and screen-reader walkthroughs (`CHK-15`).
+2. Verify direct case links (`#case-CHK-10`), browser Back from case modal, and download/checksum links under the `/pawlice-officer/` subpath.
+3. Run keyboard-only, 200% zoom, and screen-reader walkthroughs with Kitty.
 4. Inspect live response headers (`GAP-03`, `GAP-04`, `GAP-05`) and `404.html` (`GAP-08`).
-5. Confirm license choice (`CHK-02`), regional disclosures (`CHK-16`, `GAP-02`), and Markdown link rendering behavior on GitHub Pages (`README.md`, `INSTALL.md`).
+5. Confirm license choice (`CHK-02`), regional disclosures (`CHK-16`), and Markdown link rendering behavior on GitHub Pages (`README.md`, `INSTALL.md`).
 6. Collect field CWV once traffic exists (`GAP-09`).

@@ -3,38 +3,11 @@
 Source review • 28 December 2026. These examples illustrate risks. Confirm current regional applicability, exceptions and effective dates with the owner. Ask for human evidence where needed. See also [Gmail sender rules](https://support.google.com/a/answer/81126) for mail volume thresholds. For advisory matching use approved local inventory reports, installed versions and vendor remediation guidance.
 
 Review scope by topic (28 December 2026; primary links listed on each check; effective dates and regional exceptions require owner/counsel verification):
-- **accessibility** (`CHK-13`–`CHK-15`, `GAP-02`): W3C WCAG 2.2 criteria and EU Accessibility Act Directive (EU) 2019/882 scope/exemptions; manual AT/zoom testing required.
 - **privacy** (`CHK-01`, `CHK-04`–`CHK-08`, `CHK-17`, `CHK-20`, `GAP-01`): GDPR, UK PECR, Google Consent Mode, PCI DSS scope, COPPA, and CCPA/GPC applicability.
 - **legal** (`CHK-02`, `CHK-03`, `CHK-09`–`CHK-12`, `CHK-16`, `CHK-18`, `CHK-19`, `GAP-11`): EU Consumer Rights & Directive (EU) 2023/2673, FTC dark patterns/reviews/ads guidance, German DDG §5, RFC 8058, copyright provenance, and EU AI Act Article 50 disclosures.
 - **security** (`GAP-03`–`GAP-08`, `GAP-12`): MDN `Set-Cookie`/CSP, OWASP secure headers/secrets/error handling, RFC 9116 `security.txt`, and Gmail sender authentication rules.
 - **performance** (`GAP-09`): web.dev Core Web Vitals p75 field targets (LCP, INP, CLS).
 - **seo** (`GAP-10`): Google Search crawling/indexing directives and production vs staging parity.
-
-## accessibility
-
-### CHK-14 • Faint checkout text
-
-Measure the rendered 16px label. Contrast rises from 2.32 to 7.46. Check 4.5 for normal text and 3 for large text, in each theme. Exclude incidental decoration. [Source](https://www.w3.org/TR/WCAG22/)
-
-Example — Delivery address · #aaa on white → Delivery address · #555 on white
-
-### CHK-13 • Nameless controls
-
-Inspect the accessibility tree and meaningful image alternatives. Decorative artwork can use empty alt. Avoid repeating adjacent text. [Source](https://www.w3.org/TR/WCAG22/)
-
-Example — Cart button · no accessible name → Cart button · Open basket
-
-### CHK-15 • Keyboard dead end
-
-Walk the page by keyboard, including Escape, focus return, visible focus, target size and drag alternatives. Test zoom, forms and assistive technology manually before sign-off. [Source](https://www.w3.org/TR/WCAG22/)
-
-Example — Tab → dialog → background → Tab → dialog → Close → launcher
-
-### GAP-02 • Accessibility information
-
-Determine whether the service is covered by applicable accessibility law and exemptions. Review accessibility information and feedback paths. A widget cannot establish conformance. [Source](https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng)
-
-Example — Help → overlay only → Help → accessible service guide
 
 ## privacy
 
