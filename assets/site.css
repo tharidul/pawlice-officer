@@ -71,3 +71,8 @@ label{font-weight:700}
 @media(max-width:760px){.intro,.grid{grid-template-columns:1fr}.intro{text-align:center;padding:34px 0 22px;gap:20px}.intro p{margin:20px auto}.intro .actions{justify-content:center}.officer{width:min(87%,370px);margin:auto}nav{padding:14px 0;justify-content:space-around;gap:10px}nav a:not(.brand){display:none}nav button{font-size:14px;padding:8px 10px}.brand{font-size:20px;gap:5px}.brand img{width:28px;height:32px}h1{font-size:clamp(68px,19vw,94px)}.search{width:100%}#topics{margin:18px 0}#topics button{padding:7px 11px;font-size:14px}.btn{padding:10px;font-size:14px;gap:6px}#library{padding-top:30px}dialog{padding:18px}.actions{gap:10px}.wrap{width:91%}.body{padding:16px}footer .brand{width:100%;justify-content:start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 button:disabled{opacity:.56;cursor:default;transform:none;box-shadow:none}summary{cursor:pointer;font-weight:700}details .stack{margin-top:12px}
+summary{cursor:pointer;font-weight:750}
+details p,li+li{margin-top:12px}
+details .stack{margin-top:12px}
+#inner ol{margin:0;padding-left:1.4em}
+.card .body>div{min-width:0;overflow-wrap:anywhere}

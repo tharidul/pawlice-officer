@@ -1,39 +1,68 @@
-# Install Pawlice Officer
+# Set up Pawlice Officer
 
-## Offline installation
+You can read all 32 website checks without installing anything. Follow these steps if you want an AI coding tool to check your project.
 
-1. Get the [versioned ZIP](pawlice-officer-1.0.0.zip) and compare its SHA-256 digest to a trusted copy of the [checksum](pawlice-officer-1.0.0.zip.sha256). Inspect the instructions before installation. A checksum downloaded from the same source only detects accidental damage.
-2. Extract the ZIP into a temporary directory. Copy the nine folders **inside** `skills/` together into the project folder below. Review conflicts before replacing any existing skill. Keep the folder names intact. Each shortcut uses the adjacent `pawlice-officer` folder.
-3. Open a new agent session and try the help command. The help response should list all nine commands without reading your project.
+## Install from a ZIP file
 
-| Agent | Project folder | Help | Example |
-| --- | --- | --- | --- |
-| Codex | `.agents/skills/` | `$pawlice-help` | `$pawlice-accessibility CHK-14 on checkout` |
-| Claude Code | `.claude/skills/` | `/pawlice-help` | `/pawlice-privacy CHK-05` |
-| Antigravity | `.agents/skills/` | `/pawlice-help` | `/pawlice-seo` |
+1. Download [Pawlice Officer 1.0.0](pawlice-officer-1.0.0.zip) and its [checksum](pawlice-officer-1.0.0.zip.sha256). Save both in the same folder.
+2. [Check the download](#check-the-download). Unzip the file into a new folder and read the instructions.
+3. Open the unzipped `skills` folder. Copy all nine folders inside it to the folder shown below, starting from your project’s main folder. Create the folder if needed. Keep the names as they are so the commands can find each other. Check for changes before replacing existing files.
+4. Start a new chat and type the help command for your tool. You should see nine commands and examples. The help command should work without reading your project files.
 
-Live command discovery for Codex, Claude Code and Antigravity was not re-run during release packaging. Clean `.agents/skills/` and `.claude/skills/` folder layouts are verified by `tests/release.py`. Claude Code and Antigravity remain untested compatibility targets in a live session. If a dollar or slash command is unavailable, explicitly name the skill in a request.
+| Tool | Where to copy the folders | Help command |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | `$pawlice-help` |
+| Claude Code | `.claude/skills/` | `/pawlice-help` |
+| Antigravity | `.agents/skills/` | `/pawlice-help` |
 
-On Linux, run this in the directory containing both downloaded files.
+If a command is missing, try asking by name, such as “Use pawlice-help to list the commands.” We tested both folder layouts. We did not test command discovery in a live session for this release.
+
+See [examples for all nine commands](COMMANDS.md).
+
+## Check the download
+
+A checksum is a code you can use to check a file. A checksum from the same site helps catch download errors. To check that the file is genuine, compare it with a checksum from a separate source you trust.
+
+Open a terminal in the folder with both downloads. Run the command for your system.
+
+**Linux**
 
 ```sh
 sha256sum -c pawlice-officer-1.0.0.zip.sha256
 ```
 
-On macOS use `shasum -a 256 -c pawlice-officer-1.0.0.zip.sha256`. On Windows compare `Get-FileHash .\pawlice-officer-1.0.0.zip -Algorithm SHA256` to the expected value.
-
-## From a local repository
-
-With Node and npm available, run the following inside your target project. Replace the path with your reviewed local checkout. Select the intended agent and scope when prompted.
+**macOS**
 
 ```sh
-npx skills@1.12.2 add /absolute/path/to/pawlice-officer --skill "*" --copy
+shasum -a 256 -c pawlice-officer-1.0.0.zip.sha256
 ```
 
-## From GitHub after publication
+**Windows PowerShell**
+
+```powershell
+Get-FileHash .\pawlice-officer-1.0.0.zip -Algorithm SHA256
+```
+
+On Linux and macOS, look for `OK`. On Windows, compare the result with the code in the checksum file. Uppercase and lowercase letters mean the same thing. If the check fails, stop and download both files again.
+
+## Install from GitHub
+
+This option gets the latest files from the main branch. Use the ZIP above if you want version 1.0.0.
+
+With Node.js and npm installed, open a terminal in your project folder and run this command. Choose your coding tool and where to install the files when asked.
 
 ```sh
 npx skills@1.12.2 add tharidul/pawlice-officer --skill "*" --copy
 ```
 
-The remote command follows the repository’s current default branch. Use the versioned archive for a fixed snapshot. To remove the pack, remove only the nine installed folders listed in [the command guide](COMMANDS.md) after checking for local changes.
+## Install from a local copy
+
+If you already have a copy of the repository, review it first. Replace the path below with its full location. Run this command in the project you want to check.
+
+```sh
+npx skills@1.12.2 add /absolute/path/to/pawlice-officer --skill "*" --copy
+```
+
+## Remove the tools
+
+Save any changes you want to keep. Remove only the nine Pawlice folders you copied into your project. Their names match the [commands](COMMANDS.md) without the first `$` or `/`.

@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'), library=$('#library')
-const topics={accessibility:['Accessibility','#e4dcff'],privacy:['Privacy','#ffdfec'],legal:['Legal & trust','#fff0ba'],security:['Security','#d3e7ff'],performance:['Performance','#d6f3d3'],seo:['SEO','#ffdcca']}
+const topics={accessibility:['Accessibility','#e4dcff'],privacy:['Privacy','#ffdfec'],legal:['Laws and trust','#fff0ba'],security:['Security','#d3e7ff'],performance:['Site speed','#d6f3d3'],seo:['Search engines','#ffdcca']}
 const art={
 accessibility:'<rect x="26" y="22" width="108" height="83" rx="10" fill="white"/><path d="M26 43H134M37 33h1m9 0h1"/><text x="80" y="90" text-anchor="middle" stroke="none" fill="#171821" font-size="47" font-weight="900">Aa</text>',
 privacy:'<path fill="#f9b968" d="M93 19A48 48 0 1 0 129 69Q109 70 107 51Q84 50 93 19Z"/><path stroke-width="11" d="M61 41h1M79 66h1M51 81h1M97 91h1M113 27h1M132 45h1"/>',
@@ -13,9 +13,9 @@ function illustration(c,i){
 let filter='all',page=0
 function list(){
  const term=$('#query').value.trim().toLowerCase()
- const found=cases.filter(c=>(filter==='all'||filter===c.topic)&&[c.id,c.topic,c.title,c.guide,c.bad,c.good].join(' ').toLowerCase().includes(term))
- $('#topics').innerHTML=Object.entries({all:['All cases'],...topics}).map(([key,[label]])=>`<button data-topic="${key}" aria-pressed="${key===filter}">${label}</button>`).join('')
- $('#cards').innerHTML=found.slice(page*9,page*9+9).map((c,i)=>`<a class="card" href="#case-${c.id}">${illustration(c,i)}<div class="body"><div><p class="topic">${topics[c.topic][0]}</p><h3>${c.title}</h3></div><b aria-hidden="true">↗</b></div></a>`).join('')||'<p>No matches. <button data-reset>Clear filters</button></p>'
+ const found=cases.filter(c=>(filter==='all'||filter===c.topic)&&[c.id,c.topic,topics[c.topic][0],c.title,c.summary,c.guide,c.bad,c.good].join(' ').toLowerCase().includes(term))
+ $('#topics').innerHTML=Object.entries({all:['All checks'],...topics}).map(([key,[label]])=>`<button data-topic="${key}" aria-pressed="${key===filter}">${label}</button>`).join('')
+ $('#cards').innerHTML=found.slice(page*9,page*9+9).map((c,i)=>`<a class="card" href="#case-${c.id}">${illustration(c,i)}<div class="body"><div><p class="topic">${topics[c.topic][0]}</p><h3>${c.title}</h3></div><b aria-hidden="true">↗</b></div></a>`).join('')||'<p>No checks match. Try another word. <button data-reset>Clear search and filters</button></p>'
  $('#pages').innerHTML=`<button data-page="-1" ${page?'':'disabled'}>Previous</button><span role="status">${found.length?1+page*9:0}–${Math.min(found.length,9*page+9)} of ${found.length}</span><button data-page="1" ${(page+1)*9>=found.length?'disabled':''}>Next</button>`
 }
 function snippet(str){return `<div class="stack" style="gap:8px"><code>${str}</code><div class="actions compact"><button class="ink" data-copy>Copy ${str.startsWith('npx')?'command':'prompt'}</button><span role="status" class="topic"></span></div></div>`}
@@ -25,9 +25,10 @@ function show(title,body,kicker='Pawlice Officer'){
  dialog.scrollTop=0
 }
 function openCase(c){
- show(c.title,`<div class="actions compact"><button data-mode="bad">Problem</button><button data-mode="good">Correction</button></div><div class="demo" aria-live="polite" style="--tint:${topics[c.topic][1]}"></div>
- <h3>Check the evidence</h3><p>${c.guide} <a href="${c.source}" target="_blank" rel="noopener">Reference ↗</a></p>
- ${snippet('$pawlice-'+c.topic+' '+c.id+' — Review '+c.title.toLowerCase()+' in this project. Cite evidence and exceptions, suggest a minimal fix and explain how to verify it. Do not edit files.')}`,c.id+' · '+topics[c.topic][0])
+ show(c.title,`<div class="actions compact"><button data-mode="bad">Example problem</button><button data-mode="good">Example fix</button></div><div class="demo" aria-live="polite" style="--tint:${topics[c.topic][1]}"></div>
+ <h3>What to check</h3><p>${c.summary}</p><details><summary>More details</summary><p>${c.guide} <a href="${c.source}" target="_blank" rel="noopener">Read the source ↗</a></p></details>
+ <h3>Check your project</h3><p>After you install Pawlice Officer, paste this into Codex. For Claude Code, change the first $ to /.</p>
+ ${snippet('$pawlice-'+c.topic+' '+c.id+' — Check my project for this issue. '+c.title+'. Show what you found and where. Explain any exceptions. Suggest the smallest fix and how to test it. Do not edit files.')}`,c.id+' · '+topics[c.topic][0])
  for(const btn of dialog.querySelectorAll('[data-mode]'))btn.onclick=()=>{
  const mode=btn.dataset.mode
  dialog.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b===btn))
@@ -37,8 +38,16 @@ function openCase(c){
 }
 const install='npx skills@1.12.2 add tharidul/pawlice-officer --skill "*" --copy'
 function info(key){
- if(key==='install')show('Install the pack',`<p>Download the ZIP, extract it and copy all nine folders from skills into your project’s .agents/skills directory for Codex or .claude/skills for Claude Code.</p><div class="actions compact"><a class="btn yellow" download href="pawlice-officer-1.0.0.zip">Download ZIP ↓</a><a download href="pawlice-officer-1.0.0.zip.sha256">SHA-256 checksum</a></div><p>Start a fresh session and try <b>$pawlice-help</b> or <b>/pawlice-help</b>.</p><details><summary>GitHub install after publication</summary><div class="stack">${snippet(install)}</div></details><a href="INSTALL.md">Setup and verification</a>`)
- else show('Privacy',`<p>This site uses fictional examples. It does not upload project files or save your searches in browser storage.</p><p>There are no analytics scripts or third-party fonts. When hosted, the hosting provider can process request logs. External references have their own policies.</p>`)
+ if(key==='install')show('Get the tools',`
+ <p>Pawlice Officer gives your AI coding tool nine commands to check your website. You can read all 32 checks here without installing anything.</p>
+ <div class="actions compact"><a class="btn yellow" download href="pawlice-officer-1.0.0.zip">Download ZIP ↓</a><a download href="pawlice-officer-1.0.0.zip.sha256">Download checksum</a></div>
+ <ol>
+ <li>Check the download using the <a href="INSTALL.md">setup guide</a>. Unzip the file.</li>
+ <li>Copy all nine folders inside <b>skills</b> into your project. For Codex, use <b>.agents/skills/</b>. For Claude Code, use <b>.claude/skills/</b>.</li>
+ <li>Start a new chat. Type <b>$pawlice-help</b> in Codex or <b>/pawlice-help</b> in Claude Code to see the commands.</li>
+ </ol>
+ <details><summary>Install from GitHub</summary><p>If you have Node.js and npm, run this in your project folder to get the latest version.</p><div class="stack">${snippet(install)}</div></details>`)
+ else show('Privacy',`<p>The examples are made up. Your searches stay on this page. The site does not upload your project files.</p><p>We use no tracking tools. The fonts load from this site. Our web host may keep a record of page requests. Other sites you visit have their own privacy policies.</p>`)
 }
 let opener,pushedCase=false,skipScrollOnce=false
 function route(){
@@ -68,8 +77,8 @@ document.addEventListener('click',async e=>{
  if(d.page){page+=Number(d.page);list();library.scrollIntoView();$('.card').focus({preventScroll:true})}
  if('copy'in d){
  const box=b.closest('.stack'),code=box?.querySelector('code')||b.previousElementSibling,status=b.nextElementSibling
- try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied ✓';if(status)status.textContent='Copied to clipboard.'}
- catch{const r=document.createRange();r.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected · copy manually';if(status)status.textContent='Selected. Copy manually.'}
+ try{await navigator.clipboard.writeText(code.textContent);b.textContent='Copied';if(status)status.textContent='Copied to clipboard.'}
+ catch{const r=document.createRange();r.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Copy manually';if(status)status.textContent='The text is selected. Use your device’s Copy option.'}
  }
 })
 window.addEventListener('popstate',e=>{pushedCase=Boolean(e.state?.caseId);if(!location.hash.startsWith('#case-')&&opener)skipScrollOnce=true;route();if(!location.hash.startsWith('#case-')&&opener){opener.focus({preventScroll:true});opener=null}})

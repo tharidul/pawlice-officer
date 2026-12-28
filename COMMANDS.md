@@ -1,17 +1,21 @@
 # Choose a command
 
-Use the dollar prefix in Codex and the slash prefix in compatible agents. Start with a local project that you control.
+Open a project you control. In Codex, type the command followed by your request. In Claude Code, replace the first `$` with `/`. For example, type `/pawlice-help` to see the list.
 
 | Command | Example request |
 | --- | --- |
-| `$pawlice-officer` | Review this release against all 32 checks. We sell subscriptions in Germany. |
-| `$pawlice-privacy` | Compare consent choices with storage and analytics. |
-| `$pawlice-legal` | Compare advertised fees, renewals and checkout totals. |
-| `$pawlice-security` | Review session configuration and redacted response headers. |
-| `$pawlice-accessibility` | Check CHK-14 for the delivery address label. |
-| `$pawlice-performance` | Review our mobile field measurements and image loading. |
-| `$pawlice-seo` | Compare production indexing rules with preview settings. |
-| `$pawlice-help` | Show all commands and examples. |
-| `$pawlice-fix` | Fix only the reviewed CHK-14 delivery label and recheck it. |
+| `$pawlice-help` | Show me all nine commands and how to use them. |
+| `$pawlice-officer` | Run all 32 checks on my website. We sell subscriptions in Germany. |
+| `$pawlice-privacy` | What does the site save when someone says no to cookies? |
+| `$pawlice-legal` | Do the prices and renewal fees match what shoppers see at checkout? |
+| `$pawlice-security` | Check how our site protects people who sign in. |
+| `$pawlice-accessibility` | Is the delivery address label easy to read? Use CHK-14. |
+| `$pawlice-performance` | What makes our images load slowly on phones? |
+| `$pawlice-seo` | Can search engines find our public pages? |
+| `$pawlice-fix` | Fix only the delivery label we reviewed in CHK-14. Check it again. |
 
-Reviews are read-only. A full report accounts for every check, including inapplicable items. A focused report omits the overall launch verdict. Missing evidence requires manual review. Only a separate explicit request after the report can authorize local edits. See the [workflow](skills/pawlice-officer/SKILL.md) and [security notes](SECURITY.md).
+A review leaves your files unchanged. A full report covers all 32 checks and explains which ones do not apply. If you choose one topic, the report covers only that topic. It leaves out the overall launch decision.
+
+If the tool lacks information, it tells you what to check yourself. Read the report before asking for a fix. Only a separate request after the review gives the tool permission to edit files.
+
+Read the [review instructions](skills/pawlice-officer/SKILL.md) and [safety tips](SECURITY.md).

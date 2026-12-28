@@ -2,37 +2,49 @@
 
 # Pawlice Officer
 
-Review a website before launch with your coding agent. Get a prioritized list of findings with locations, evidence and follow-up steps.
+Pawlice Officer helps you check a website before it goes live. Explore 32 examples, or ask your AI coding tool to check your project and show you what to fix first.
 
-[Install the pack](INSTALL.md) · [Download nine skills](pawlice-officer-1.0.0.zip) · [Audit guide](skills/pawlice-officer/references/checks.md) · [Meet Kitty](https://tharidul.github.io/kitty-ui-designs/) · [Kitty on GitHub](https://github.com/tharidul/kitty-ui-designs)
+[Setup guide](INSTALL.md) · [Download the ZIP](pawlice-officer-1.0.0.zip) · [Technical details](skills/pawlice-officer/references/checks.md) · [Meet Kitty](https://tharidul.github.io/kitty-ui-designs/) · [Kitty on GitHub](https://github.com/tharidul/kitty-ui-designs)
 
-## Try the site
+## Try a check
 
-Open `index.html` directly or serve this directory locally with `python3 -m http.server 8080 --bind 127.0.0.1` and visit [the local site](http://127.0.0.1:8080/). No build step, account or API key is required.
+Open `index.html` in your browser. You can read the examples without an account or an API key.
 
-Browse 32 cases, compare the problem and correction, review the evidence and copy the focused prompt. Direct links use the check ID, such as `#case-CHK-14`.
+1. Select **View all checks** and search for “checkout”.
+2. Open **A fee appears at the last step**. Select **Example fix** to see how a store can explain the $7 fee.
+3. Read **What to check**. For technical notes and a source, open **More details**.
+
+To share a check, copy its web address while it’s open. The address ends with the check ID, such as `#case-CHK-10`.
 
 ## Choose a command
 
-Use the dollar prefix in Codex and the slash prefix in compatible agents. Start with a local project that you control.
+Open a project you control. In Codex, type the command followed by your request. In Claude Code, replace the first `$` with `/`. For example, type `/pawlice-help` to see the list.
 
 | Command | Example request |
 | --- | --- |
-| `$pawlice-officer` | Review this release against all 32 checks. We sell subscriptions in Germany. |
-| `$pawlice-privacy` | Compare consent choices with storage and analytics. |
-| `$pawlice-legal` | Compare advertised fees, renewals and checkout totals. |
-| `$pawlice-security` | Review session configuration and redacted response headers. |
-| `$pawlice-accessibility` | Check CHK-14 for the delivery address label. |
-| `$pawlice-performance` | Review our mobile field measurements and image loading. |
-| `$pawlice-seo` | Compare production indexing rules with preview settings. |
-| `$pawlice-help` | Show all commands and examples. |
-| `$pawlice-fix` | Fix only the reviewed CHK-14 delivery label and recheck it. |
+| `$pawlice-help` | Show me all nine commands and how to use them. |
+| `$pawlice-officer` | Run all 32 checks on my website. We sell subscriptions in Germany. |
+| `$pawlice-privacy` | What does the site save when someone says no to cookies? |
+| `$pawlice-legal` | Do the prices and renewal fees match what shoppers see at checkout? |
+| `$pawlice-security` | Check how our site protects people who sign in. |
+| `$pawlice-accessibility` | Is the delivery address label easy to read? Use CHK-14. |
+| `$pawlice-performance` | What makes our images load slowly on phones? |
+| `$pawlice-seo` | Can search engines find our public pages? |
+| `$pawlice-fix` | Fix only the delivery label we reviewed in CHK-14. Check it again. |
 
-Reviews are read-only. A full report accounts for every check, including inapplicable items. A focused report omits the overall launch verdict. Missing evidence requires manual review. Only a separate explicit request after the report can authorize local edits. See the [workflow](skills/pawlice-officer/SKILL.md) and [security notes](SECURITY.md).
+A review leaves your files unchanged. A full report covers all 32 checks and explains which ones do not apply. If you choose one topic, the report covers only that topic. It leaves out the overall launch decision.
+
+If the tool lacks information, it tells you what to check yourself. Read the report before asking for a fix. Only a separate request after the review gives the tool permission to edit files.
+
+Read the [review instructions](skills/pawlice-officer/SKILL.md) and [safety tips](SECURITY.md).
 
 ## Privacy
 
-The site has no tracking scripts. Hosting providers may log requests. External references have their own policies.
+Your searches stay on the page. The site has no tracking scripts. The web host may record requests. Other sites have their own privacy policies.
+
+## Run the site locally
+
+Open `index.html` directly or run `python3 -m http.server 8080 --bind 127.0.0.1` in the project folder and visit [the local site](http://127.0.0.1:8080/).
 
 ## Build and test
 
