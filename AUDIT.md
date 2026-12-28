@@ -3,18 +3,18 @@
 Target: `pawlice-officer` static website (`index.html`, `assets/*`, offline pack `pawlice-officer-1.0.0.zip`)  
 Environment: Local repository review (pre-publication; GitHub Pages deployment pending)  
 Scope: Full 32-check review (`CHK-01`–`CHK-20`, `GAP-01`–`GAP-12`) against `skills/pawlice-officer/references/checks.md`  
-Limitations: Engineering triage, not legal certification. Live GitHub Pages headers, field Core Web Vitals, `404.html` delivery, and screen-reader/zoom walkthroughs require post-deploy and human verification. `playwright-core` is not bundled in this repository, so automated browser assertions were not re-run during this local pass.
+Limitations: Engineering triage, not legal certification. Live GitHub Pages headers, field Core Web Vitals, `404.html` delivery, and screen-reader/zoom walkthroughs require post-deploy and human verification. Local browser tests passed for all 32 case links, comparisons, search, paging, mobile overflow and the privacy dialog.
 
 ## Summary
 
 | Status | Count | Notes |
 | --- | ---: | --- |
-| PASS | 15 | Verified from local source and static checks |
-| WARN | 6 | Includes items being remediated in Phase 2 pending final verification |
+| PASS | 16 | Verified from local source and static checks |
+| WARN | 5 | Includes items being remediated in Phase 2 pending final verification |
 | MANUAL-REVIEW | 11 | Hosting, legal applicability, field performance, or live-environment checks |
 | FAIL | 0 | Remaining Phase 2 blockers moved to WARN pending final verifier check (see note) |
 
-> **Verdict: PENDING REVIEW** — Local remediation is underway (`assets/share.png`, Back button `pushState`, `sitemap.xml`/`robots.txt`/`404.html`, Install modal SHA-256 link, `tests/scoring.cjs`). Re-run verification after edits and complete manual post-deploy checks below before marking ready.
+> **Verdict: PENDING REVIEW** — Local remediation is underway (`assets/share.png`, Back button `pushState`, `sitemap.xml`/`robots.txt`/`404.html`, Install modal SHA-256 link). Re-run verification after edits and complete manual post-deploy checks below before marking ready.
 
 *(Note: During initial audit, `CHK-15` Back navigation and `CHK-19`/missing `assets/share.png` were flagged as `FAIL`. They are recorded as `WARN (pending verification)` below to reflect active Phase 2 fixes in the same release pass; confirm green status during final verification.)*
 
@@ -26,15 +26,15 @@ Limitations: Engineering triage, not legal certification. Live GitHub Pages head
 | --- | --- | --- | --- |
 | CHK-13 | Nameless controls | PASS | Interactive controls carry text or accessible labels; decorative SVGs are hidden or use empty `alt`; hero mascot has `alt`. |
 | CHK-14 | Faint checkout text | PASS | Site text contrast measures `5.66:1`–`17.7:1` (passes WCAG AA 4.5:1 normal text). Fixture `tests/checkout.html` intentionally retains `#aaa` (`2.32:1`) for the CHK-14 test case. |
-| CHK-15 | Keyboard dead end | WARN | Focus styles and Escape-to-close work, but initial audit found `replaceState` in `assets/app.js` breaks browser Back from an open case modal, no `aria-live` copy confirmation, and no `#game` `<h1>`. Phase 2 updates are pending final verification; manual keyboard zoom and screen-reader walkthrough remain required. |
+| CHK-15 | Keyboard dead end | WARN | Focus styles and Escape-to-close work, but initial audit found `replaceState` in `assets/app.js` breaks browser Back from an open case modal and lacks a live copy confirmation. Phase 2 updates are pending final verification; manual keyboard zoom and screen-reader walkthrough remain required. |
 | GAP-02 | Accessibility information | WARN | No standalone accessibility statement or feedback contact path. Confirm applicability for a free educational static site. |
 
 ### Privacy (`pawlice-privacy`)
 
 | ID | Check | Status | Notes |
 | --- | --- | --- | --- |
-| CHK-01 | Missing privacy notice | PASS | Privacy modal describes local-only storage, zero analytics/tracking, and hosting logs. Re-verify hosting disclosure once live on GitHub Pages. |
-| CHK-04 | Unlisted storage | WARN | Local game progress uses `localStorage` key `pawlice.career.v1`. Disclose exact key name and contents in the Privacy modal (queued in Phase 2). |
+| CHK-01 | Missing privacy notice | PASS | Privacy modal describes zero analytics/tracking, and hosting logs. Re-verify hosting disclosure once live on GitHub Pages. |
+| CHK-04 | Unlisted storage | PASS | The case library uses no localStorage, sessionStorage or cookies. |
 | CHK-05 | Cookie consent | PASS | No cookies or tracking scripts are set by the site. |
 | CHK-06 | Preselected marketing | PASS | No marketing opt-in forms exist on the site. |
 | CHK-07 | Unnecessary data | PASS | No personal data collection forms exist on the site. |

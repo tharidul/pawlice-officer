@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), dialog=$('dialog'), library=$('#library'), game=$('#game')
+const $=s=>document.querySelector(s), dialog=$('dialog'), library=$('#library')
 const topics={accessibility:['Accessibility','#e4dcff'],privacy:['Privacy','#ffdfec'],legal:['Legal & trust','#fff0ba'],security:['Security','#d3e7ff'],performance:['Performance','#d6f3d3'],seo:['SEO','#ffdcca']}
 const art={
 accessibility:'<rect x="26" y="22" width="108" height="83" rx="10" fill="white"/><path d="M26 43H134M37 33h1m9 0h1"/><text x="80" y="90" text-anchor="middle" stroke="none" fill="#171821" font-size="47" font-weight="900">Aa</text>',
@@ -25,15 +25,9 @@ function show(title,body,kicker='Pawlice Officer'){
  dialog.scrollTop=0
 }
 function openCase(c){
- const [question,answer,explanation]=practice[c.id]
  show(c.title,`<div class="actions compact"><button data-mode="bad">Problem</button><button data-mode="good">Correction</button></div><div class="demo" aria-live="polite" style="--tint:${topics[c.topic][1]}"></div>
- <section class="quiz stack"><h3>Make the call</h3><p>${question}</p><div class="actions compact"><button data-answer="true">Yes</button><button data-answer="false">No</button></div><p role="status" id="reason"></p></section>
  <h3>Check the evidence</h3><p>${c.guide} <a href="${c.source}" target="_blank" rel="noopener">Reference ↗</a></p>
  ${snippet('$pawlice-'+c.topic+' '+c.id+' — Review '+c.title.toLowerCase()+' in this project. Cite evidence and exceptions, suggest a minimal fix and explain how to verify it. Do not edit files.')}`,c.id+' · '+topics[c.topic][0])
- for(const btn of dialog.querySelectorAll('[data-answer]'))btn.onclick=()=>{
- dialog.querySelectorAll('[data-answer]').forEach(b=>b.setAttribute('aria-pressed',b===btn))
- $('#reason').textContent=(String(answer)===btn.dataset.answer?'Correct. ':'Take another look. ')+explanation
- }
  for(const btn of dialog.querySelectorAll('[data-mode]'))btn.onclick=()=>{
  const mode=btn.dataset.mode
  dialog.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b===btn))
@@ -44,32 +38,28 @@ function openCase(c){
 const install='npx skills@1.12.2 add tharidul/pawlice-officer --skill "*" --copy'
 function info(key){
  if(key==='install')show('Install the pack',`<p>Download the ZIP, extract it and copy all nine folders from skills into your project’s .agents/skills directory for Codex or .claude/skills for Claude Code.</p><div class="actions compact"><a class="btn yellow" download href="pawlice-officer-1.0.0.zip">Download ZIP ↓</a><a download href="pawlice-officer-1.0.0.zip.sha256">SHA-256 checksum</a></div><p>Start a fresh session and try <b>$pawlice-help</b> or <b>/pawlice-help</b>.</p><details><summary>GitHub install after publication</summary><div class="stack">${snippet(install)}</div></details><a href="INSTALL.md">Setup and verification</a>`)
- else show('Privacy',`<p>This site uses fictional examples. It sends no project files or game results to a server. Your browser stores case progress, active flags and best scores locally under <code>pawlice.career.v1</code> on this device. Clearing site data removes them.</p><p>There are no analytics scripts or third-party fonts. When hosted, the hosting provider can process request logs. External references have their own policies.</p>`)
+ else show('Privacy',`<p>This site uses fictional examples. It does not upload project files or save your searches in browser storage.</p><p>There are no analytics scripts or third-party fonts. When hosted, the hosting provider can process request logs. External references have their own policies.</p>`)
 }
-let returnHash='#library',opener,pushedCase=false,skipScrollOnce=false
+let opener,pushedCase=false,skipScrollOnce=false
 function route(){
  let hash=location.hash,c=cases.find(x=>hash==='#case-'+x.id)
  if(c){openCase(c);return}
  if(dialog.open)dialog.close()
- const playing=hash==='#game'
- $('.hero').hidden=library.hidden=playing
- game.hidden=!playing
- if(skipScrollOnce){skipScrollOnce=false;if(playing)renderGame();return}
- if(playing){renderGame();window.scrollTo(0,0)}
- else if(hash==='#library')library.scrollIntoView()
+ if(skipScrollOnce){skipScrollOnce=false;return}
+ if(hash==='#library')library.scrollIntoView()
  else window.scrollTo(0,0)
 }
 dialog.onclose=()=>{
  if(location.hash.startsWith('#case-')){
  if(pushedCase){pushedCase=false;skipScrollOnce=true;history.back()}
- else history.replaceState(null,'',returnHash)
+ else history.replaceState(null,'','#library')
  opener?.focus({preventScroll:true})
  if(!opener)library.scrollIntoView()
  }}
 $('#query').oninput=()=>{page=0;list()}
 document.addEventListener('click',async e=>{
  const a=e.target.closest('a[href^="#case-"]')
- if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();returnHash=game.hidden?'#library':'#game';opener=a;pushedCase=true;history.pushState({caseId:a.hash.slice(6)},'',a.hash);route();return}
+ if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();opener=a;pushedCase=true;history.pushState({caseId:a.hash.slice(6)},'',a.hash);route();return}
  const b=e.target.closest('button')
  if(!b)return
  const d=b.dataset
