@@ -26,8 +26,14 @@ assert.equal(await p.locator('[href="#case-CHK-10"]').count(),1)
 const ids=await p.evaluate(()=>cases.map(x=>x.id))
 assert.equal(new Set(ids).size,28)
 assert.deepEqual(await p.evaluate(()=>Object.keys(topics).sort()),['legal','performance','privacy','security','seo'])
+const illustrations=new Set()
 for(const id of ids){
  await p.fill('#query',id)
+ const art=p.locator('.card .art svg')
+ assert.equal(await art.count(),1)
+ const drawing=await art.innerHTML()
+ assert(!drawing.includes('undefined'))
+ illustrations.add(drawing)
  await p.click('.card')
  const check=await p.evaluate(i=>cases.find(c=>c.id===i),id)
  assert.equal(await p.textContent('.demo strong'),check.bad)
@@ -41,6 +47,7 @@ for(const id of ids){
  assert.equal(await p.textContent('.demo strong'),await p.evaluate(i=>cases.find(c=>c.id===i).good,id))
  await p.keyboard.press('Escape');await p.waitForFunction(()=>!location.hash.includes('case-'))
 }
+assert.equal(illustrations.size,ids.length)
 for(const id of ['CHK-13','CHK-14','CHK-15','GAP-02']){
  await p.goto(pathToFileURL(path.resolve('index.html')).href+'#case-'+id)
  const link=p.locator('dialog a[href*="accessibility.html"]')

@@ -1,13 +1,7 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'), library=$('#library')
 const topics={privacy:['Privacy','#ffdfec'],legal:['Legal','#fff0ba'],security:['Security','#d3e7ff'],performance:['Site speed','#d6f3d3'],seo:['Search engines (SEO)','#ffdcca']}
-const art={
-privacy:'<path fill="#f9b968" d="M93 19A48 48 0 1 0 129 69Q109 70 107 51Q84 50 93 19Z"/><path stroke-width="11" d="M61 41h1M79 66h1M51 81h1M97 91h1M113 27h1M132 45h1"/>',
-legal:'<path d="M42 13H118V113L105 105L92 113L80 105L68 113L55 105L42 113Z" fill="white"/><path d="M57 35H99M57 49H86M57 64H103M57 83H65M75 83H102"/><circle cx="115" cy="89" r="22" fill="#ffce55"/><text x="115" y="98" text-anchor="middle" stroke="none" fill="#171821" font-size="27" font-weight="900">$</text>',
-security:'<rect x="56" y="16" height="72" width="48" rx="24" fill="white"/><rect x="40" y="49" height="60" width="80" rx="11" fill="#ffdc75"/><circle cx="80" cy="74" r="7" fill="#171821"/><path d="M80 76V90"/>',
-performance:'<path d="M28 92A54 54 0 1 1 132 92Z" fill="white"/><path d="M39 72h8M51 44l6 6M80 30v9M112 44l-6 6M121 72h-8"/><path d="M69 84L102 54L85 85Z" fill="#ff94a0"/>',
-seo:'<circle cx="70" cy="56" r="40" fill="white"/><path d="M100 84L128 110" stroke-width="18"/><path d="M47 56H93M70 32Q43 56 70 80Q97 56 70 32Z"/>'}
 function illustration(c,i){
- return `<div class="art" style="--tint:${topics[c.topic][1]}"><span class="tag">${c.id}</span><svg aria-hidden="true" viewBox="0 0 160 130" style="stroke-width:4;transform:rotate(${i%2?7:-7}deg)"><path d="M16 66v18m-9-9h18M143 16v15m-8-7h16"/>${art[c.topic]}</svg></div>`
+ return `<div class="art" style="--tint:${topics[c.topic][1]}"><span class="tag">${c.id}</span><svg aria-hidden="true" viewBox="0 0 160 130" style="stroke-width:4;transform:rotate(${i%2?7:-7}deg)"><path d="M8 68v13m-6-6h12M150 18v12m-6-6h12"/>${checkArt[c.id]}</svg></div>`
 }
 let filter='all',page=0
 function list(){
