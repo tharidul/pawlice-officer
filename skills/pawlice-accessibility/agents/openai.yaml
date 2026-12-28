@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pawlice Accessibility"
+  short_description: "Review accessibility for a web launch without edits"
+policy:
+  allow_implicit_invocation: false

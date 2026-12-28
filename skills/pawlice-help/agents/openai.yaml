@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pawlice Help"
+  short_description: "Show commands and examples without an audit"
+policy:
+  allow_implicit_invocation: false

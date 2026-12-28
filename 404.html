@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found • Pawlice Officer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/pawlice-officer/assets/badge.svg">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:grid;place-items:center;
+  background:#d7ecff;color:#161821;padding:24px;
+  font:17px/1.5 system-ui,-apple-system,Arial,sans-serif;
+}
+main{
+  width:min(540px,100%);background:#fffdf7;
+  border:2px solid #161821;border-radius:24px;
+  padding:36px 32px;text-align:center;
+  box-shadow:6px 7px #161821;
+}
+.tag{
+  display:inline-block;background:#ffdc75;border:2px solid #161821;
+  border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;
+}
+h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:18px 0 12px}
+p{margin:0 0 24px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+a{
+  display:inline-flex;align-items:center;justify-content:center;
+  text-decoration:none;font-weight:800;padding:12px 20px;
+  border:2px solid #161821;border-radius:13px;color:#161821;
+  background:#ffdc75;box-shadow:3px 4px #161821;
+}
+a.ink{background:#161821;color:#fff;box-shadow:3px 4px #739dd0}
+a:focus-visible{outline:4px solid #2856c6;outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+  <img src="/pawlice-officer/assets/badge.svg" width="54" height="57" alt="">
+  <div><span class="tag">404 · Case missing</span></div>
+  <h1>Nothing at this address.</h1>
+  <p>The page you followed doesn’t exist on Pawlice Officer. Head back to the case library or start an investigation.</p>
+  <div class="actions">
+    <a class="ink" href="/pawlice-officer/#library">Browse case files</a>
+    <a href="/pawlice-officer/#game">Play detective</a>
+  </div>
+</main>
+</body>
+</html>

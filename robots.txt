@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tharidul.github.io/pawlice-officer/sitemap.xml

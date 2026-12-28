@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pawlice Legal"
+  short_description: "Review legal for a web launch without edits"
+policy:
+  allow_implicit_invocation: false

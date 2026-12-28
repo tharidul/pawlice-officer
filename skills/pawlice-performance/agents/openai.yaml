@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pawlice Performance"
+  short_description: "Review performance for a web launch without edits"
+policy:
+  allow_implicit_invocation: false

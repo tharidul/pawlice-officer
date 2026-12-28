@@ -1,0 +1,13 @@
+# Internal planning document (not part of the public repo)
+Pawlice Officer.md
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Node dependencies (if ever installed locally for testing)
+node_modules/

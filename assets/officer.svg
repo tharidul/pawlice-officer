@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 450" stroke="#171821" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="#171821">
+<title>Officer with a magnifier and a case folder</title>
+<defs><path id="star" d="M0-25 Q3-4 22 0 Q3 4 0 25 Q-4 4-22 0Q-4-4 0-25Z"/></defs>
+<ellipse cx="292" cy="418" rx="216" ry="13" fill="#9acafa" stroke="none"/>
+<path d="M368 370C540 460 567 165 491 242Q475 265 500 279" fill="none" stroke-width="35"/>
+<path d="M111 201Q83 37 123 69L206 131Q283 106 339 121L403 59Q432 42 425 186C506 378 86 409 91 268Q91 226 111 201"/>
+<path d="M127 171L120 96L175 137ZM376 118L406 87L407 156Z" stroke="none" fill="#ffacc5"/>
+<g transform="rotate(-7 256 128)">
+<path d="M156 138L125 100Q103 75 153 57L229 21Q252 10 276 21L367 63Q400 81 378 103L354 138Z" fill="#374f91"/>
+<path d="M142 94Q139 82 163 74L231 41" stroke="#698cdb" fill="none" stroke-width="9"/>
+<path fill="#253662" d="M153 109Q247 82 360 108L357 144H156Z"/>
+<path d="M154 130Q252 108 357 130" stroke="#ffcf57" stroke-width="8" fill="none"/>
+<path fill="#11131d" stroke="#394b70" d="M146 145Q249 119 365 145Q329 179 249 174Q176 171 146 145Z"/>
+<path d="M210 153L243 150" stroke="#7285b1"/>
+<g transform="translate(222 46) scale(.65)">
+<path d="M50 5Q70 19 94 19Q97 80 50 101Q3 80 6 19Q30 19 50 5Z" fill="#ffce55" stroke="#161821" stroke-width="7"/>
+<path d="M50 17Q68 27 82 28Q82 69 50 88Q18 69 18 28Q32 27 50 17Z" fill="#ffe48c" stroke="#d89028" stroke-width="3"/>
+<g fill="#151821"><ellipse cx="42" cy="39" rx="6" ry="9"/><ellipse cx="58" cy="39" rx="6" ry="9"/><circle cx="29" cy="50" r="6"/><circle cx="71" cy="50" r="6"/><path d="M33 63Q50 34 67 63C73 79 56 71 50 71S27 79 33 63"/></g></g></g>
+<path d="M116 232L61 219M113 251L52 253M414 210L466 191M420 230L474 227"/>
+<ellipse cx="186" cy="222" rx="38" ry="47" fill="#fffaf3"/><ellipse cx="191" cy="230" rx="18" ry="28"/>
+<path fill="none" d="M238 270Q249 280 262 262Q277 277 288 264" stroke="#fff" stroke-width="4"/>
+<path fill="#ffa7bc" stroke="none" d="M247 251Q260 245 275 250L262 263Z"/>
+<path d="M137 262L142 254M150 264L155 256M394 262L399 254M407 263L412 255" stroke-width="6" stroke="#ff96b8"/>
+<g transform="rotate(-4 253 350)">
+<path fill="#f4ac47" d="M85 380L67 309Q63 287 83 287H176L201 309H409L392 407H99Z"/>
+<rect x="125" y="299" width="232" height="87" rx="7" fill="white" transform="rotate(6 240 342)"/>
+<path fill="#ffdc75" d="M85 390L75 337Q72 321 91 321H409L402 406H105Q88 406 85 390Z"/>
+<path d="M109 380H175M109 366H148" stroke-width="5"/>
+<path d="M176 304C152 366 231 380 237 316"/>
+<path d="M192 339L193 349M207 342L207 352" stroke="#fff" stroke-width="4"/>
+</g>
+<g transform="translate(15 -2) rotate(-35 342 218)">
+<rect x="325" y="288" width="34" height="148" rx="16" fill="#587ccc"/>
+<path d="M325 316H359" stroke="#ffcf57" stroke-width="9"/>
+<circle cx="342" cy="218" r="85" fill="#ffe080"/>
+<circle cx="342" cy="218" r="71" fill="#213044"/>
+<g transform="rotate(35 342 218)"><ellipse cx="341" cy="217" rx="49" ry="58" stroke="none" fill="#fffaf3"/><ellipse cx="342" cy="225" rx="25" ry="35"/><circle cx="352" cy="210" r="8" fill="white" stroke="none"/></g>
+<path d="M284 207Q289 177 319 164" fill="none" stroke="white" stroke-width="8"/></g>
+<path d="M374 369Q375 317 409 318C433 316 452 347 431 373Q414 393 374 369"/>
+<path stroke="#fff" fill="none" stroke-width="4" d="M385 353L380 359M395 365L391 371"/>
+<g stroke-width="4"><use href="#star" x="52" y="143" fill="#ffdb69"/><use href="#star" x="482" y="119" fill="#fff"/><use href="#star" transform="translate(42 357) scale(.65)" fill="#ff9fbc"/></g>
+<path d="M440 70L462 43M459 82L493 70M77 77L58 58"/></svg>

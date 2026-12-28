@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pawlice Security"
+  short_description: "Review security for a web launch without edits"
+policy:
+  allow_implicit_invocation: false

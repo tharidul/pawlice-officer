@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pawlice Fix"
+  short_description: "Fix and recheck only approved audit findings"
+policy:
+  allow_implicit_invocation: false

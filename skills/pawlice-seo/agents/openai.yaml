@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pawlice SEO"
+  short_description: "Review SEO for a web launch without edits"
+policy:
+  allow_implicit_invocation: false
