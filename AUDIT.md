@@ -75,7 +75,7 @@ The [saved observations](tests/site-sample.json) reproduce these counts with the
 | SEO-07 · A page has no title | PASS | index.html title (35 characters) |
 | SEO-08 · Different products share a title | N/A | There is only one indexable HTML landing page in this sample. |
 | SEO-09 · The search description is copied | PASS | index.html describes the five topics shown in assets/app.js. Only one public landing page. |
-| SEO-10 · A menu item has no usable link | PASS | The menu uses a real #library link on the same page. The footer has href links to Kitty and the guide. |
+| SEO-10 · A menu item has no usable link | PASS | The skip link leads to #library. The header links to GitHub. The footer has href links to Kitty and the guide. |
 | SEO-11 · Links give no clue where they go | PASS | The home page labels the guide, Kitty link and list of website checks by purpose. |
 | SEO-12 · A public page has no way in | N/A | The home page is the entry page. Cards open as dialogs. |
 | SEO-13 · A missing page looks successful | MANUAL-REVIEW | Check a saved missing-page response. The local 404.html filename cannot prove the server status. |

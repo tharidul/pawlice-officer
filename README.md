@@ -24,9 +24,11 @@ Each card includes an example, when to use the check, how to test it and a sourc
 
 Open `index.html` in your browser. You can read the examples without an account or an API key.
 
-1. Select **View all checks** and search for “checkout”.
+1. Search for “checkout” at the top of the page. Press `/` to jump to search with a keyboard.
 2. Open **A fee appears at the last step**. Select **Example fix** to see how a store can explain the $7 fee.
 3. Read **What to check**. For technical notes and a source, open **How to test**.
+
+Choose **List view** to scan titles or **Grid view** to browse the illustrations. You can change views without losing your search or topic.
 
 To share a check, copy its web address while it’s open. The address ends with the check ID, such as `#case-CHK-10`.
 

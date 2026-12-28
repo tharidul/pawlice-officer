@@ -3,7 +3,9 @@ const {pathToFileURL}=require('node:url')
 ;(async()=>{
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome-stable'})
 try{
-const p=await browser.newPage({viewport:{width:1320,height:960}}),errors=[]
+const p=await browser.newPage({offline:true,serviceWorkers:'block',viewport:{width:1320,height:960}}),errors=[]
+const root=pathToFileURL(path.resolve('.')+path.sep).href
+await p.route('**/*',route=>route.request().url().startsWith(root)?route.continue():route.abort())
 p.setDefaultTimeout(7000)
 p.on('pageerror',err=>errors.push(err.message))
 const open=async()=>{await p.goto(pathToFileURL(path.resolve('index.html')).href);await p.evaluate(()=>document.fonts.ready)}
@@ -11,11 +13,13 @@ await open()
 await p.screenshot({path:'/tmp/paw-home.png'})
 await p.locator('[data-open=install]').first().click()
 await p.keyboard.press('Escape')
-for(let w of [360,390,768,1280]){
+for(let w of [320,360,390,540,700,768,940,1024,1280]){
  await p.setViewportSize({width:w,height:850})
  assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
  if(w===390)await p.screenshot({path:'/tmp/paw-mobile.png'})
 }
+await p.keyboard.press('/')
+assert(await p.locator('#query').evaluate(q=>q===document.activeElement))
 await p.fill('#query','nothinghere');await p.click('[data-reset]')
 for(const [topic,count] of Object.entries({security:20,seo:20,performance:15,privacy:15,legal:15})){
  await p.click('[data-topic='+topic+']')
@@ -23,7 +27,31 @@ for(const [topic,count] of Object.entries({security:20,seo:20,performance:15,pri
 }
 await p.click('[data-topic=all]');await p.click('[data-page="1"]')
 await p.click('[data-page="-1"]')
+for(const width of [360,1280]){
+ await p.setViewportSize({width,height:800})
+ await p.emulateMedia({reducedMotion:width===360?'reduce':'no-preference'})
+ await p.fill('#query','cookie')
+ await p.click('[data-topic=privacy]')
+ const before=await p.locator('.card h3').allTextContents()
+ await p.click('[data-view=list]')
+ assert.deepEqual(await p.locator('.list .card h3').allTextContents(),before)
+ assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+ const first=p.locator('.card').first()
+ await first.focus()
+ await p.keyboard.press('Enter')
+ await p.waitForSelector('dialog[open]')
+ await p.keyboard.press('Escape')
+ await p.waitForFunction(()=>!location.hash.includes('case-'))
+ await p.waitForFunction(()=>document.activeElement.matches('.card'))
+ await p.click('[data-view=grid]')
+ await p.click('[data-topic=all]')
+ await p.locator('footer [data-open=guide]').click()
+ await p.click('dialog [data-open=install]')
+ await p.waitForSelector('dialog a[download]')
+ await p.keyboard.press('Escape')
+}
 await p.setViewportSize({width:360,height:800})
+await p.emulateMedia({reducedMotion:'reduce'})
 await p.fill('#query','checkout')
 assert.equal(await p.locator('[href="#case-CHK-10"]').count(),1)
 const ids=await p.evaluate(()=>cases.map(x=>x.id))

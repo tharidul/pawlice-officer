@@ -6,44 +6,22 @@
 <title>Page not found • Pawlice Officer</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/pawlice-officer/assets/badge.svg">
+<link rel="stylesheet" href="/pawlice-officer/assets/site.css">
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;min-height:100vh;display:grid;place-items:center;
-  background:#d7ecff;color:#161821;padding:24px;
-  font:17px/1.5 system-ui,-apple-system,Arial,sans-serif;
-}
-main{
-  width:min(540px,100%);background:#fffdf7;
-  border:2px solid #161821;border-radius:24px;
-  padding:36px 32px;text-align:center;
-  box-shadow:6px 7px #161821;
-}
-.tag{
-  display:inline-block;background:#ffdc75;border:2px solid #161821;
-  border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;
-}
-h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:18px 0 12px}
-p{margin:0 0 24px}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-a{
-  display:inline-flex;align-items:center;justify-content:center;
-  text-decoration:none;font-weight:800;padding:12px 20px;
-  border:2px solid #161821;border-radius:13px;color:#161821;
-  background:#ffdc75;box-shadow:3px 4px #161821;
-}
-a.ink{background:#161821;color:#fff;box-shadow:3px 4px #739dd0}
-a:focus-visible{outline:4px solid #2856c6;outline-offset:4px}
+body{min-height:100svh;display:grid;place-items:center;background:#eaf4ff;padding:24px}
+main{max-width:520px;text-align:center}
+h1{font-size:clamp(36px,7vw,52px);margin:18px auto}
+p{margin:0 auto 24px;color:var(--muted)}
+.actions{justify-content:center}
 </style>
 </head>
 <body>
 <main>
   <img src="/pawlice-officer/assets/badge.svg" width="54" height="57" alt="">
-  <div><span class="tag">Error 404</span></div>
-  <h1>Page not found</h1>
-  <p>The link may be old or incomplete. Use the button below to see all 85 website checks.</p>
+  <h1>Page not found<span>.</span></h1>
+  <p>The link may be old or incomplete. Browse all 85 checks or search for a topic.</p>
   <div class="actions">
-    <a class="ink" href="/pawlice-officer/#library">View all checks</a>
+    <a class="btn ink" href="/pawlice-officer/">View all checks</a>
   </div>
 </main>
 </body>

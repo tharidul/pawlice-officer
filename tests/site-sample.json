@@ -262,7 +262,7 @@
   },
   "SEO-10": {
     "applies": true,
-    "evidence": "The menu uses a real #library link on the same page. The footer has href links to Kitty and the guide.",
+    "evidence": "The skip link leads to #library. The header links to GitHub. The footer has href links to Kitty and the guide.",
     "observed": {
       "missing_link_destinations": 0
     }
