@@ -4,7 +4,7 @@ const {pathToFileURL}=require('node:url')
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome-stable'})
 try{
 const p=await browser.newPage({viewport:{width:1320,height:960}}),errors=[]
-p.setDefaultTimeout(3500)
+p.setDefaultTimeout(7000)
 p.on('pageerror',err=>errors.push(err.message))
 const open=async()=>{await p.goto(pathToFileURL(path.resolve('index.html')).href);await p.evaluate(()=>document.fonts.ready)}
 await open()
@@ -17,14 +17,17 @@ for(let w of [360,390,768,1280]){
  if(w===390)await p.screenshot({path:'/tmp/paw-mobile.png'})
 }
 await p.fill('#query','nothinghere');await p.click('[data-reset]')
-await p.click('[data-topic=privacy]');assert.equal(await p.locator('.card').count(),9)
+for(const [topic,count] of Object.entries({security:20,seo:20,performance:15,privacy:15,legal:15})){
+ await p.click('[data-topic='+topic+']')
+ assert.equal(await p.textContent('#pages span'),'1–9 of '+count)
+}
 await p.click('[data-topic=all]');await p.click('[data-page="1"]')
 await p.click('[data-page="-1"]')
 await p.setViewportSize({width:360,height:800})
 await p.fill('#query','checkout')
 assert.equal(await p.locator('[href="#case-CHK-10"]').count(),1)
 const ids=await p.evaluate(()=>cases.map(x=>x.id))
-assert.equal(new Set(ids).size,28)
+assert.equal(new Set(ids).size,85)
 assert.deepEqual(await p.evaluate(()=>Object.keys(topics).sort()),['legal','performance','privacy','security','seo'])
 const illustrations=new Set()
 for(const id of ids){
@@ -38,6 +41,8 @@ for(const id of ids){
  const check=await p.evaluate(i=>cases.find(c=>c.id===i),id)
  assert.equal(await p.textContent('.demo strong'),check.bad)
  assert((await p.textContent('dialog')).includes(check.summary))
+ assert((await p.textContent('dialog')).includes(check.scope))
+ assert.equal(await p.locator('dialog details summary').textContent(),'How to test')
  await p.click('dialog summary')
  assert.equal(await p.getAttribute('dialog details a','href'),check.source)
  assert(await p.locator('dialog').evaluate(d=>d.scrollWidth<=d.clientWidth))
@@ -48,6 +53,21 @@ for(const id of ids){
  await p.keyboard.press('Escape');await p.waitForFunction(()=>!location.hash.includes('case-'))
 }
 assert.equal(illustrations.size,ids.length)
+assert.deepEqual(await p.evaluate(()=>Object.keys(checkArt).sort()),ids.slice().sort())
+for(const width of [360,1280]){
+ await p.setViewportSize({width,height:800})
+ await p.fill('#query','')
+ await p.click('[data-topic=all]')
+ const seen=[]
+ while(true){
+  const cards=await p.locator('.art .tag').allTextContents()
+  seen.push(...cards)
+  assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth))
+  if(await p.locator('[data-page="1"]').isDisabled())break
+  await p.click('[data-page="1"]')
+ }
+ assert.deepEqual(seen,ids)
+}
 for(const id of ['CHK-13','CHK-14','CHK-15','GAP-02']){
  await p.goto(pathToFileURL(path.resolve('index.html')).href+'#case-'+id)
  const link=p.locator('dialog a[href*="accessibility.html"]')
@@ -59,6 +79,6 @@ for(const id of ['CHK-13','CHK-14','CHK-15','GAP-02']){
 await p.click('[data-open=privacy]')
 assert.equal(await p.textContent('#heading'),'Privacy')
 assert.deepEqual(errors,[])
-console.log('Passed 28 case links, comparisons, search, paging, mobile overflow, and privacy dialog')
+console.log('Passed 85 case links, comparisons, search, paging, mobile overflow, and privacy dialog')
 }finally{await browser.close()}
 })()

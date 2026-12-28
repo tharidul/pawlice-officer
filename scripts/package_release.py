@@ -5,7 +5,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMANDS = "officer privacy legal security performance seo help fix".split()
-FILES = ["INSTALL.md", "SECURITY.md", "COMMANDS.md", "skills/pawlice-officer/references/checks.md"]
+FILES = ["INSTALL.md", "SECURITY.md", "COMMANDS.md", "skills/pawlice-officer/references/checks.md",
+            "skills/pawlice-officer/references/checks.json", "skills/pawlice-officer/scripts/review.py"]
 FILES += [f"skills/pawlice-{name}/{file}" for name in COMMANDS
           for file in ("SKILL.md", "agents/openai.yaml")]
 
@@ -17,7 +18,7 @@ def build():
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Missing or redirected file {name}")
         entries[name] = path.read_bytes()
-    output = ROOT / "pawlice-officer-2.0.0.zip"
+    output = ROOT / "pawlice-officer-2.1.0.zip"
     checksum = output.with_suffix(".zip.sha256")
     if output.is_symlink() or checksum.is_symlink():
         raise ValueError("Refusing redirected output")

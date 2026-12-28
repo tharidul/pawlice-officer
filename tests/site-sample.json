@@ -1,0 +1,368 @@
+{
+  "GAP-10": {
+    "applies": true,
+    "evidence": "index.html robots tags only",
+    "observed": {
+      "meta_noindex": false
+    }
+  },
+  "SEO-07": {
+    "applies": true,
+    "evidence": "index.html title (35 characters)",
+    "observed": {
+      "title_characters": 35
+    }
+  },
+  "SEO-05": {
+    "applies": true,
+    "evidence": "sitemap.xml (0 incomplete locations)",
+    "observed": {
+      "relative_locations": 0
+    }
+  },
+  "SEO-06": {
+    "applies": true,
+    "evidence": "sitemap.xml (URLs: 1, bytes: 220)",
+    "observed": {
+      "url_count": 1,
+      "raw_bytes": 220
+    }
+  },
+  "CHK-05": {
+    "applies": false,
+    "evidence": "No ad tags or ad cookie consent flow in index.html or assets/app.js."
+  },
+  "CHK-10": {
+    "applies": false,
+    "evidence": "The ZIP is free. No payment screen exists."
+  },
+  "GAP-05": {
+    "applies": false,
+    "evidence": "There is no sign-in or application session."
+  },
+  "GAP-09": {
+    "applies": null,
+    "evidence": "Get real visitor LCP, INP and CLS by device. Local screenshots cannot supply these."
+  },
+  "CHK-01": {
+    "applies": null,
+    "evidence": "The Privacy dialog mentions hosting logs. Confirm who handles requests, locations and retention before a privacy sign-off."
+  },
+  "CHK-04": {
+    "applies": null,
+    "evidence": "No storage calls in the library scripts. Check hosted responses and UK scope."
+  },
+  "CHK-06": {
+    "applies": false,
+    "evidence": "No marketing form in index.html."
+  },
+  "CHK-07": {
+    "applies": false,
+    "evidence": "The search input filters in memory. There is no personal data form."
+  },
+  "CHK-08": {
+    "applies": false,
+    "evidence": "There is no payment integration."
+  },
+  "CHK-17": {
+    "applies": false,
+    "evidence": "There are no child accounts or public posting features."
+  },
+  "CHK-20": {
+    "applies": null,
+    "evidence": "No accounts. Confirm whether any hosted personal data requires an erasure process."
+  },
+  "GAP-01": {
+    "applies": null,
+    "evidence": "No sale or sharing integration in the site code. Confirm business scope and hosting arrangements."
+  },
+  "CHK-02": {
+    "applies": false,
+    "evidence": "No trial or subscription offer."
+  },
+  "CHK-03": {
+    "applies": false,
+    "evidence": "No customer contracts or orders in the site flow."
+  },
+  "CHK-09": {
+    "applies": false,
+    "evidence": "No real promotion or countdown. The card is an example."
+  },
+  "CHK-11": {
+    "applies": false,
+    "evidence": "No customer testimonials. The examples in assets/cases.js describe sample reviews."
+  },
+  "CHK-12": {
+    "applies": false,
+    "evidence": "No sales or earnings promises."
+  },
+  "CHK-16": {
+    "applies": false,
+    "evidence": "No sale or seller checkout. General business disclosure duties are outside this sample."
+  },
+  "CHK-18": {
+    "applies": false,
+    "evidence": "No mailing list or outbound email."
+  },
+  "CHK-19": {
+    "applies": null,
+    "evidence": "Check rights for the original mascot, badge, card drawings and preview. The font license only covers fonts."
+  },
+  "GAP-03": {
+    "applies": null,
+    "evidence": "No policy in the HTML. Inspect actual hosting policy and agree on the intended restrictions."
+  },
+  "GAP-04": {
+    "applies": false,
+    "evidence": "There are no private account pages."
+  },
+  "GAP-06": {
+    "applies": null,
+    "evidence": "Get the final public build inventory and a redacted review of what it contains."
+  },
+  "GAP-07": {
+    "applies": null,
+    "evidence": "The ZIP allowlist passed. Compare the entire published site with the release plan separately."
+  },
+  "GAP-08": {
+    "applies": null,
+    "evidence": "404.html has a recovery link. Confirm the actual hosted response and other error pages."
+  },
+  "GAP-11": {
+    "applies": false,
+    "evidence": "There is no chat service. Copying a prompt sends no message."
+  },
+  "GAP-12": {
+    "applies": false,
+    "evidence": "No outgoing email system."
+  },
+  "PRV-01": {
+    "applies": false,
+    "evidence": "No consent-based feature in the local app."
+  },
+  "PRV-02": {
+    "applies": null,
+    "evidence": "Confirm the hosting provider’s retention schedule and sample cleanup records."
+  },
+  "PRV-03": {
+    "applies": null,
+    "evidence": "Ask the owner about scope and any access requests for hosted records."
+  },
+  "PRV-04": {
+    "applies": false,
+    "evidence": "The app holds no editable customer records or synced profiles."
+  },
+  "PRV-05": {
+    "applies": false,
+    "evidence": "The app has no account data export service or customer records."
+  },
+  "PRV-06": {
+    "applies": null,
+    "evidence": "Confirm legal scope and any holds covering hosted records."
+  },
+  "LAW-01": {
+    "applies": false,
+    "evidence": "The site sells no extras."
+  },
+  "LAW-02": {
+    "applies": false,
+    "evidence": "There is no payment button."
+  },
+  "LAW-03": {
+    "applies": false,
+    "evidence": "The download places no order."
+  },
+  "LAW-04": {
+    "applies": false,
+    "evidence": "There is no sponsored post in the local page."
+  },
+  "LAW-05": {
+    "applies": false,
+    "evidence": "No commercial email feature."
+  },
+  "SEC-01": {
+    "applies": null,
+    "evidence": "Get the host’s redirect record for the public HTTP address."
+  },
+  "SEC-02": {
+    "applies": null,
+    "evidence": "The local page references local assets. Confirm the final HTTPS request timeline."
+  },
+  "SEC-03": {
+    "applies": null,
+    "evidence": "Confirm HTTPS policy and the actual HSTS response."
+  },
+  "SEC-04": {
+    "applies": null,
+    "evidence": "Check the hosted script and stylesheet response types and nosniff settings."
+  },
+  "SEC-05": {
+    "applies": false,
+    "evidence": "There is no sensitive screen or protected action."
+  },
+  "SEC-06": {
+    "applies": false,
+    "evidence": "Search text stays out of the URL. Check IDs are public."
+  },
+  "SEC-07": {
+    "applies": false,
+    "evidence": "No sign-in process."
+  },
+  "SEC-08": {
+    "applies": false,
+    "evidence": "No server login session to close."
+  },
+  "SEC-09": {
+    "applies": false,
+    "evidence": "There are no idle login sessions."
+  },
+  "SEC-10": {
+    "applies": false,
+    "evidence": "No passwords or reset links."
+  },
+  "SEC-11": {
+    "applies": false,
+    "evidence": "No protected actions or user roles."
+  },
+  "SEC-12": {
+    "applies": false,
+    "evidence": "No file uploads."
+  },
+  "SEC-13": {
+    "applies": false,
+    "evidence": "No sign-in events."
+  },
+  "SEO-01": {
+    "applies": null,
+    "evidence": "Check the final HTTP status for the deployed home page."
+  },
+  "SEO-02": {
+    "applies": null,
+    "evidence": "The local robots.txt allows crawling. Confirm the active file at the host root, outside the project path."
+  },
+  "SEO-03": {
+    "applies": null,
+    "evidence": "The home page names itself. Confirm the hosted target can be indexed."
+  },
+  "SEO-04": {
+    "applies": null,
+    "evidence": "The canonical link and sitemap agree. Check for a conflicting HTTP Link header."
+  },
+  "SEO-08": {
+    "applies": false,
+    "evidence": "There is only one indexable HTML landing page in this sample."
+  },
+  "SEO-09": {
+    "applies": true,
+    "evidence": "index.html describes the five topics shown in assets/app.js. Only one public landing page.",
+    "observed": {
+      "unrelated_descriptions": 0,
+      "duplicate_descriptions": 0
+    }
+  },
+  "SEO-10": {
+    "applies": true,
+    "evidence": "The menu uses a real #library link on the same page. The footer has href links to Kitty and the guide.",
+    "observed": {
+      "missing_link_destinations": 0
+    }
+  },
+  "SEO-11": {
+    "applies": true,
+    "evidence": "The home page labels the guide, Kitty link and list of website checks by purpose.",
+    "observed": {
+      "unclear_destinations": 0
+    }
+  },
+  "SEO-12": {
+    "applies": false,
+    "evidence": "The home page is the entry page. Cards open as dialogs."
+  },
+  "SEO-13": {
+    "applies": null,
+    "evidence": "Check a saved missing-page response. The local 404.html filename cannot prove the server status."
+  },
+  "SEO-14": {
+    "applies": false,
+    "evidence": "There are no permanent page moves in the local release plan."
+  },
+  "SEO-15": {
+    "applies": true,
+    "evidence": "The same 85 records drive both layouts. Local Chrome rendered all ten pages at 360 and 1280 pixels.",
+    "observed": {
+      "missing_mobile_sections": 0
+    }
+  },
+  "SEO-16": {
+    "applies": false,
+    "evidence": "English only. No hreflang groups."
+  },
+  "SEO-17": {
+    "applies": false,
+    "evidence": "No structured data blocks on the landing page."
+  },
+  "SEO-18": {
+    "applies": false,
+    "evidence": "The mascot and icons are illustrations. No individual product images are targeted for Google Images."
+  },
+  "SEO-19": {
+    "applies": false,
+    "evidence": "The library pages are views of one document. The 85 dialogs are not separate search landing pages."
+  },
+  "SPD-01": {
+    "applies": null,
+    "evidence": "Get first-byte timings by region and device."
+  },
+  "SPD-02": {
+    "applies": null,
+    "evidence": "Identify the largest element in a deployed load recording. The hero image has no lazy loading attribute."
+  },
+  "SPD-03": {
+    "applies": null,
+    "evidence": "Check the request start for the measured largest image. The mascot appears in the initial HTML."
+  },
+  "SPD-04": {
+    "applies": null,
+    "evidence": "The images have dimensions. Inspect a slow-load recording for actual shifts."
+  },
+  "SPD-05": {
+    "applies": false,
+    "evidence": "There are no late advertising slots or banners."
+  },
+  "SPD-06": {
+    "applies": null,
+    "evidence": "Inspect a trace of searching and opening a card for long tasks."
+  },
+  "SPD-07": {
+    "applies": null,
+    "evidence": "Measure a filter change through the next paint. Browser test duration is a different metric."
+  },
+  "SPD-08": {
+    "applies": false,
+    "evidence": "The page uses scalable SVG art without alternate sized photographs."
+  },
+  "SPD-09": {
+    "applies": null,
+    "evidence": "Compare encoding and transferred sizes for the hosted scripts and styles."
+  },
+  "SPD-10": {
+    "applies": null,
+    "evidence": "Compare two normal visits with browser caching enabled."
+  },
+  "SPD-11": {
+    "applies": null,
+    "evidence": "Record a cold load of the two local fonts. Check how quickly the headline appears."
+  },
+  "SPD-12": {
+    "applies": false,
+    "evidence": "No video on the page."
+  },
+  "SPD-13": {
+    "applies": false,
+    "evidence": "No embedded frames."
+  },
+  "SPD-14": {
+    "applies": null,
+    "evidence": "Review startup coverage for the catalog and illustrations before deciding whether to split them."
+  }
+}

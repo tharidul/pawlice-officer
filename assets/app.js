@@ -6,7 +6,7 @@ function illustration(c,i){
 let filter='all',page=0
 function list(){
  const term=$('#query').value.trim().toLowerCase()
- const found=cases.filter(c=>(filter==='all'||filter===c.topic)&&[c.id,c.topic,topics[c.topic][0],c.title,c.summary,c.guide,c.bad,c.good].join(' ').toLowerCase().includes(term))
+ const found=cases.filter(c=>(filter==='all'||filter===c.topic)&&[c.id,c.topic,topics[c.topic][0],c.title,c.scope,c.summary,c.guide,c.bad,c.good].join(' ').toLowerCase().includes(term))
  $('#topics').innerHTML=Object.entries({all:['All checks'],...topics}).map(([key,[label]])=>`<button data-topic="${key}" aria-pressed="${key===filter}">${label}</button>`).join('')
  $('#cards').innerHTML=found.slice(page*9,page*9+9).map((c,i)=>`<a class="card" href="#case-${c.id}">${illustration(c,i)}<div class="body"><div><p class="topic">${topics[c.topic][0]}</p><h3>${c.title}</h3></div><b aria-hidden="true">↗</b></div></a>`).join('')||'<p>No checks match. Try another word. <button data-reset>Clear search and filters</button></p>'
  $('#pages').innerHTML=`<button data-page="-1" ${page?'':'disabled'}>Previous</button><span role="status">${found.length?1+page*9:0}–${Math.min(found.length,9*page+9)} of ${found.length}</span><button data-page="1" ${(page+1)*9>=found.length?'disabled':''}>Next</button>`
@@ -19,9 +19,9 @@ function show(title,body,kicker='Pawlice Officer'){
 }
 function openCase(c){
  show(c.title,`<div class="actions compact"><button data-mode="bad">Example problem</button><button data-mode="good">Example fix</button></div><div class="demo" aria-live="polite" style="--tint:${topics[c.topic][1]}"></div>
- <h3>What to check</h3><p>${c.summary}</p><details><summary>More details</summary><p>${c.guide} <a href="${c.source}" target="_blank" rel="noopener">Read the source ↗</a></p></details>
+ <h3>What to check</h3><p>${c.summary}</p><p><b>When to use it</b><br>${c.scope}</p><details><summary>How to test</summary><p>${c.guide}</p><p>After a fix, repeat this check and compare the results. <a href="${c.source}" target="_blank" rel="noopener">Read the source ↗</a></p></details>
  <h3>Check your project</h3><p>After you install Pawlice Officer, paste this into Codex. For Claude Code, change the first $ to /.</p>
- ${snippet('$pawlice-'+c.topic+' '+c.id+' — Check my project for this issue. '+c.title+'. Show what you found and where. Explain any exceptions. Suggest the smallest fix and how to test it. Do not edit files.')}`,c.id+' · '+topics[c.topic][0])
+ ${snippet('$pawlice-'+c.topic+' '+c.id+' — Check my project for this issue. '+c.title+'. Confirm this applies first. Show what you found and where. Mark missing evidence for review. Explain any exceptions. Suggest the smallest fix and how to test it. Do not edit files.')}`,c.id+' · '+topics[c.topic][0])
  for(const btn of dialog.querySelectorAll('[data-mode]'))btn.onclick=()=>{
  const mode=btn.dataset.mode
  dialog.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b===btn))
@@ -32,8 +32,8 @@ function openCase(c){
 const install='npx skills@1.12.2 add tharidul/pawlice-officer --skill "*" --copy'
 function info(key){
  if(key==='install')show('Get the tools',`
- <p>Pawlice Officer gives your AI coding tool eight commands to check your website. You can read all 28 checks here without installing anything.</p>
- <div class="actions compact"><a class="btn yellow" download href="pawlice-officer-2.0.0.zip">Download ZIP ↓</a><a download href="pawlice-officer-2.0.0.zip.sha256">Download checksum</a></div>
+ <p>Pawlice Officer gives your AI coding tool eight commands to check your website. You can read all 85 checks here without installing anything.</p>
+ <div class="actions compact"><a class="btn yellow" download href="pawlice-officer-2.1.0.zip">Download ZIP ↓</a><a download href="pawlice-officer-2.1.0.zip.sha256">Download checksum</a></div>
  <ol>
  <li>Check the download using the <a href="INSTALL.md">setup guide</a>. Unzip the file.</li>
  <li>Copy all eight folders inside <b>skills</b> into your project. For Codex, use <b>.agents/skills/</b>. For Claude Code, use <b>.claude/skills/</b>.</li>

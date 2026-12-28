@@ -1,0 +1,86 @@
+# ID  expected result for the second sample  field:passing-value:failing-value
+CHK-05 WARN unauthorized_ad_cookies:0:1
+CHK-10 WARN hidden_required_fees:0:1 variable_costs_explained:true:false
+GAP-05 FAIL secure:true:false http_only:true:false scope_and_lifetime_reviewed:true:false same_site_reviewed:true:false
+GAP-09 WARN lcp_ms:2500:2501 inp_ms:200:201 cls:0.1:0.101
+GAP-10 FAIL meta_noindex:false:true header_noindex:false:true
+CHK-01 WARN notice_visible:true:false undisclosed_uses:0:2 contact_listed:true:false
+CHK-04 WARN unlisted_items:0:1 unexplained_purposes:0:2 lifetime_mismatches:0:1
+CHK-06 WARN prechecked:false:true marketing_required:false:true
+CHK-07 WARN unnecessary_required_fields:0:1
+CHK-08 WARN unapproved_scripts:0:1 unjustified_scripts:0:2 unverified_scripts:0:3
+CHK-17 WARN public_before_permission:false:true parent_notice_present:true:false
+CHK-20 WARN request_tracked:true:false unexplained_retained_copies:0:3
+GAP-01 WARN sales_after_opt_out:0:1 sharing_after_opt_out:0:1
+CHK-02 WARN placeholders:0:1 renewal_matches:true:false cancellation_matches:true:false
+CHK-03 WARN withdrawal_available:true:false confirmation_step:true:false durable_receipt:true:false
+CHK-09 WARN false_timer_resets:0:1
+CHK-11 WARN fabricated_reviews:0:1 rewards_tied_to_sentiment:0:1
+CHK-12 WARN unsupported_claims:0:1 audience_matches:true:false period_matches:true:false
+CHK-16 WARN business_named:true:false address_shown:true:false contact_available:true:false
+CHK-18 WARN https_link:true:false one_click_post:true:false headers_signed:true:false
+CHK-19 WARN unresolved_rights:0:1 missing_required_credits:0:1
+GAP-03 WARN enforced:true:false script_rule_active:true:false
+GAP-04 FAIL no_store:true:false
+GAP-06 FAIL confirmed_private_values:0:1
+GAP-07 FAIL unintended_public_files:0:1
+GAP-08 FAIL private_details:0:1 stack_traces:0:1 recovery_shown:true:false
+GAP-11 WARN disclosed_at_first_contact:true:false
+GAP-12 WARN spf_pass:true:false dkim_pass:true:false dmarc_pass:true:false aligned:true:false
+PRV-01 WARN withdrawal_as_easy:true:false choice_updated:true:false
+PRV-02 WARN overdue_records_without_hold:0:1
+PRV-03 WARN missing_eligible_records:0:1
+PRV-04 WARN stale_copies_after_sync:0:1
+PRV-05 WARN machine_readable:true:false missing_export_fields:0:1
+PRV-06 WARN uses_outside_restriction:0:1
+LAW-01 WARN preselected_paid_extras:0:1
+LAW-02 WARN payment_clear_on_control:true:false
+LAW-03 WARN durable_copy:true:false required_details_present:true:false sent_in_time:true:false
+LAW-04 WARN connection_clear:true:false disclosure_visible:true:false
+LAW-05 WARN postal_address_present:true:false postal_address_valid:true:false
+SEC-01 FAIL ends_on_https:true:false sensitive_form_on_http:false:true
+SEC-02 FAIL insecure_resource_requests:0:2
+SEC-03 WARN max_age_seconds:1:0
+SEC-04 FAIL correct_mime:true:false nosniff:true:false
+SEC-05 FAIL unapproved_framing_allowed:false:true
+SEC-06 FAIL private_path_sent:false:true private_query_sent:false:true
+SEC-07 FAIL id_rotated:true:false old_session_invalidated:true:false
+SEC-08 FAIL server_invalidated:true:false cookie_cleared:true:false
+SEC-09 FAIL server_enforced:true:false seconds_over_limit:0:1
+SEC-10 FAIL single_use:true:false expires:true:false
+SEC-11 FAIL uncovered_actions:0:1 default_deny:true:false
+SEC-12 FAIL public_before_approval:false:true server_type_check:true:false
+SEC-13 FAIL logged_passwords:0:1 logged_session_values:0:1
+SEO-01 FAIL http_status:200:500
+SEO-02 FAIL googlebot_allowed:true:false
+SEO-03 WARN same_content:true:false target_indexable:true:false
+SEO-04 WARN distinct_preferred_urls:1:2
+SEO-05 FAIL relative_locations:0:1
+SEO-06 FAIL url_count:50000:50001 raw_bytes:52428800:52428801
+SEO-07 FAIL title_characters:1:0
+SEO-08 WARN generic_title_duplicates:0:3
+SEO-09 WARN unrelated_descriptions:0:2 duplicate_descriptions:0:1
+SEO-10 FAIL missing_link_destinations:0:1
+SEO-11 WARN unclear_destinations:0:1
+SEO-12 WARN internal_incoming_links:1:0
+SEO-13 FAIL http_status:410:200
+SEO-14 FAIL http_status:308:302 intended_destination:true:false
+SEO-15 WARN missing_mobile_sections:0:1
+SEO-16 WARN missing_self_links:0:2 missing_return_links:0:1
+SEO-17 FAIL contradictory_facts:0:1
+SEO-18 WARN undiscoverable_primary_images:0:1
+SEO-19 WARN missing_next_links:0:1 unusable_page_urls:0:1
+SPD-01 WARN ttfb_ms:800:801
+SPD-02 WARN lcp_lazy:false:true
+SPD-03 WARN discoverable_in_initial_response:true:false
+SPD-04 WARN image_layout_shifts:0:1
+SPD-05 WARN unexpected_insert_shifts:0:1
+SPD-06 WARN longest_contributing_task_ms:50:51
+SPD-07 WARN interaction_ms:200:201
+SPD-08 WARN avoidable_oversized_images:0:4
+SPD-09 WARN avoidable_uncompressed_responses:0:1
+SPD-10 WARN avoidable_repeat_downloads:0:2
+SPD-11 WARN blank_headline_due_to_font:false:true
+SPD-12 WARN unnecessary_video_bytes:0:1024
+SPD-13 WARN competing_offscreen_frames:0:1
+SPD-14 WARN avoidable_initial_modules:0:1
